@@ -11,7 +11,7 @@ import {
   getPortfolioJsonLd,
 } from './portfolio';
 
-const SITE_URL = 'https://brunotrindade-portfolio.vercel.app';
+const SITE_URL = 'https://brunotrindade.vercel.app';
 const FORBIDDEN_PHONE_PATTERNS = ['9060-6032', '90606032', '(31)'];
 
 describe('portfolio content and metadata', () => {
