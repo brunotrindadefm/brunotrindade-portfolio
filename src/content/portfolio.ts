@@ -41,6 +41,15 @@ export interface StackLayer {
 
 export const PORTFOLIO_LAST_UPDATED = '2026-12-17';
 
+export const KASHI_DEMO_MEDIA = {
+  webmPath: '/media/kashi-demo.webm',
+  mp4Path: '/media/kashi-demo.mp4',
+  posterPath: '/media/kashi-demo-poster.webp',
+  width: 1440,
+  height: 900,
+  durationSeconds: 25,
+} as const;
+
 export const PROFILE = {
   name: 'Bruno Trindade',
   role: 'Product Engineer',
@@ -92,6 +101,19 @@ export const UI_COPY: Record<
     projKashiTag: string;
     projKashiStatus: string;
     projKashiDesc: string;
+    kashiDemoRegionLabel: string;
+    kashiDemoCaption: string;
+    kashiDemoPlay: string;
+    kashiDemoPause: string;
+    kashiDemoPlayAria: string;
+    kashiDemoPauseAria: string;
+    kashiDemoExpand: string;
+    kashiDemoExpandAria: string;
+    kashiDemoVideoLabel: string;
+    kashiDemoFallback: string;
+    kashiDemoModalTitle: string;
+    kashiDemoModalSubtitle: string;
+    kashiDemoModalCloseAria: string;
     pipelineRegionLabel: string;
     pipelineTrackLabel: string;
     pipelineTitle: string;
@@ -143,6 +165,21 @@ export const UI_COPY: Record<
     projKashiStatus: 'Em produção',
     projKashiDesc:
       'Sistema de gestão financeira pessoal que construí e uso diariamente. Captura automática de transações via app Android nativo em Kotlin (NotificationListener, WorkManager offline e Android Keystore AES-256-GCM), PWA em Next.js e TypeScript, Supabase PostgreSQL com RLS forçado e reconciliação de extratos OFX, CSV e XLSX.',
+    kashiDemoRegionLabel: 'Demonstração interativa do Kashi',
+    kashiDemoCaption: 'Demo interativa · 25s · dados fictícios',
+    kashiDemoPlay: 'Reproduzir',
+    kashiDemoPause: 'Pausar',
+    kashiDemoPlayAria: 'Reproduzir prévia do Kashi',
+    kashiDemoPauseAria: 'Pausar prévia do Kashi',
+    kashiDemoExpand: 'Expandir',
+    kashiDemoExpandAria: 'Expandir vídeo de demonstração do Kashi',
+    kashiDemoVideoLabel:
+      'Vídeo de demonstração do aplicativo Kashi com dados fictícios',
+    kashiDemoFallback:
+      'Seu navegador não suporta a reprodução de vídeo HTML5.',
+    kashiDemoModalTitle: 'Kashi — Demo do produto',
+    kashiDemoModalSubtitle: 'Conta demo com dados sintéticos',
+    kashiDemoModalCloseAria: 'Fechar demonstração do Kashi',
     pipelineRegionLabel: 'Arquitetura de dados do Kashi',
     pipelineTrackLabel: 'Etapas da pipeline do Kashi',
     pipelineTitle: 'Fluxo de captura e reconciliação',
@@ -198,6 +235,20 @@ export const UI_COPY: Record<
     projKashiStatus: 'In production',
     projKashiDesc:
       'Personal finance management system I built and use daily. Automatic transaction capture via a native Android app in Kotlin (NotificationListener, offline WorkManager, and Android Keystore AES-256-GCM), a Next.js and TypeScript PWA, Supabase PostgreSQL with enforced RLS, and OFX, CSV, and XLSX statement reconciliation.',
+    kashiDemoRegionLabel: 'Interactive Kashi product demo',
+    kashiDemoCaption: 'Interactive demo · 25s · synthetic data',
+    kashiDemoPlay: 'Play',
+    kashiDemoPause: 'Pause',
+    kashiDemoPlayAria: 'Play Kashi preview',
+    kashiDemoPauseAria: 'Pause Kashi preview',
+    kashiDemoExpand: 'Expand',
+    kashiDemoExpandAria: 'Expand Kashi product demo video',
+    kashiDemoVideoLabel:
+      'Kashi product demonstration video with synthetic data',
+    kashiDemoFallback: 'Your browser does not support HTML5 video playback.',
+    kashiDemoModalTitle: 'Kashi — Product demo',
+    kashiDemoModalSubtitle: 'Demo account with synthetic data',
+    kashiDemoModalCloseAria: 'Close Kashi product demo',
     pipelineRegionLabel: 'Kashi data architecture',
     pipelineTrackLabel: 'Kashi pipeline stages',
     pipelineTitle: 'Capture and reconciliation flow',
