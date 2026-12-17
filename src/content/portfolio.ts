@@ -39,7 +39,7 @@ export interface StackLayer {
   items: LocalizedText;
 }
 
-export const PORTFOLIO_LAST_UPDATED = '2026-12-13';
+export const PORTFOLIO_LAST_UPDATED = '2026-12-17';
 
 export const PROFILE = {
   name: 'Bruno Trindade',
@@ -110,6 +110,7 @@ export const UI_COPY: Record<
     openRawLlms: string;
     openRawLlmsAria: string;
     closeLlmsLabel: string;
+    llmsPreviewLabel: string;
     markdownCopiedAnnouncement: string;
   }
 > = {
@@ -164,6 +165,7 @@ export const UI_COPY: Record<
     openRawLlms: 'Abrir /llms.txt',
     openRawLlmsAria: 'Abrir arquivo /llms.txt em nova aba',
     closeLlmsLabel: 'Fechar prévia de llms.txt',
+    llmsPreviewLabel: 'Conteúdo Markdown de llms.txt',
     markdownCopiedAnnouncement:
       'Conteúdo de llms.txt copiado para a área de transferência.',
   },
@@ -218,6 +220,7 @@ export const UI_COPY: Record<
     openRawLlms: 'Open /llms.txt',
     openRawLlmsAria: 'Open raw /llms.txt file in a new tab',
     closeLlmsLabel: 'Close llms.txt preview',
+    llmsPreviewLabel: 'llms.txt Markdown content',
     markdownCopiedAnnouncement: 'llms.txt content copied to clipboard.',
   },
 };

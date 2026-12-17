@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bruno Trindade — Product Engineer</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+      color: #1e293b;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      font-size: 9.2pt;
+      line-height: 1.38;
+    }
+
+    a {
+      color: #334155;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .page {
+      width: 210mm;
+      height: 297mm;
+      margin: 0 auto;
+      padding: 11.5mm 14mm;
+      overflow: hidden;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 11px;
+    }
+
+    .name {
+      margin: 0;
+      font-size: 20.5pt;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #0f172a;
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      margin: 2px 0 6px;
+      font-size: 10pt;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .contact-line {
+      font-size: 8.6pt;
+      color: #475569;
+      line-height: 1.45;
+    }
+
+    .contact-line .sep {
+      margin: 0 7px;
+      color: #94a3b8;
+    }
+
+    /* Sections */
+    .section {
+      margin-top: 10px;
+    }
+
+    .section-title {
+      background-color: #eef2f6;
+      border-left: 3px solid #334155;
+      padding: 3.5px 9px;
+      margin: 0 0 7px;
+      font-size: 9.2pt;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #0f172a;
+    }
+
+    .summary {
+      margin: 0;
+      color: #334155;
+      text-align: left;
+    }
+
+    /* Experience */
+    .exp-item + .exp-item {
+      margin-top: 8px;
+    }
+
+    .row-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .role {
+      font-size: 9.5pt;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .period {
+      font-size: 8.6pt;
+      color: #64748b;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .company {
+      font-size: 8.9pt;
+      color: #475569;
+      margin: 1px 0 3px;
+    }
+
+    ul.bullets {
+      margin: 0;
+      padding-left: 15px;
+      color: #334155;
+    }
+
+    ul.bullets li {
+      margin-bottom: 2.5px;
+    }
+
+    ul.bullets li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Education */
+    .edu-item + .edu-item {
+      margin-top: 4px;
+    }
+
+    .edu-title {
+      font-size: 9.2pt;
+      color: #0f172a;
+    }
+
+    .edu-title strong {
+      font-weight: 700;
+    }
+
+    .edu-detail {
+      color: #475569;
+    }
+
+    /* Projects */
+    .project-item + .project-item {
+      margin-top: 7px;
+    }
+
+    .project-title {
+      font-size: 9.3pt;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .project-meta {
+      font-size: 8.5pt;
+      color: #64748b;
+      white-space: nowrap;
+    }
+
+    .project-desc {
+      margin: 2px 0 0;
+      color: #334155;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 136px 1fr;
+      row-gap: 3.5px;
+      column-gap: 10px;
+      color: #334155;
+    }
+
+    .skill-label {
+      font-weight: 700;
+      color: #0f172a;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <h1 class="name">BRUNO TRINDADE</h1>
+      <p class="subtitle">Product Engineer &middot; Full-Stack &amp; AI Systems</p>
+      <div class="contact-line">
+        <a href="mailto:bruno.trindadefm@gmail.com">bruno.trindadefm@gmail.com</a>
+        <span class="sep">|</span>
+        <span>Belo Horizonte - MG</span>
+        <span class="sep">|</span>
+        <a href="https://brunotrindade-portfolio.vercel.app">brunotrindade-portfolio.vercel.app</a>
+      </div>
+      <div class="contact-line">
+        <a href="https://www.linkedin.com/in/brunotrindadefm">linkedin.com/in/brunotrindadefm</a>
+        <span class="sep">|</span>
+        <a href="https://github.com/brunotrindadefm">github.com/brunotrindadefm</a>
+      </div>
+    </header>
+
+    <section class="section">
+      <h2 class="section-title">Sobre</h2>
+      <p class="summary">
+        <strong>Product Engineer na Morada.ai</strong> e graduando em Ciência da Computação (FUMEC), com atuação desde 2024 em
+        <strong>ambiente de produção</strong> desenvolvendo aplicações web full-stack, integrações de APIs e sistemas orientados a IA.
+        Combina engenharia web e backend (TypeScript, Next.js, C#/.NET, Java/Spring Boot, Angular, SQL Server e PostgreSQL)
+        com desenvolvimento nativo com IA &mdash; Context Engineering, Harness Engineering, MCP, tools/conectores, orquestração
+        de agentes e AI-Native SDLC.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Experiência</h2>
+
+      <article class="exp-item">
+        <div class="row-head">
+          <span class="role">Product Engineer</span>
+          <span class="period">jul de 2026 &ndash; atual</span>
+        </div>
+        <div class="company">Morada.ai</div>
+        <ul class="bullets">
+          <li>Atuação de ponta a ponta em um novo produto concebido como um <strong>harness</strong> para facilitar o fluxo do usuário, combinando <strong>Harness Engineering</strong>, LLMs e <strong>orquestração de agentes (Orca)</strong> em entregas contínuas de funcionalidades.</li>
+          <li>Desenvolvimento de integrações com sistemas externos via <strong>Model Context Protocol (MCP)</strong> e <strong>design de tools e conectores</strong>, aplicando <strong>Context Engineering</strong> (gestão/compactação de contexto e carregamento sob demanda via <strong>skills</strong>).</li>
+          <li>Evolução da arquitetura web com <strong>AI-Native SDLC</strong> (AGENTS.md, especificações e guardrails determinísticos de tipagem estrita, testes automatizados e CI), priorizando confiabilidade e velocidade de entrega.</li>
+        </ul>
+      </article>
+
+      <article class="exp-item">
+        <div class="row-head">
+          <span class="role">Software Engineer</span>
+          <span class="period">mai de 2025 &ndash; mai de 2026</span>
+        </div>
+        <div class="company">CRM Educacional</div>
+        <ul class="bullets">
+          <li>Atuação full-stack na manutenção e evolução de sistemas corporativos com <strong>C#</strong> no backend e <strong>JavaScript/jQuery</strong> no frontend.</li>
+          <li>Resolução ativa de bugs e atendimento a tickets de sustentação, garantindo estabilidade e operação contínua em produção.</li>
+          <li>Desenvolvimento de novas funcionalidades e melhorias contínuas de performance.</li>
+          <li>Criação e manutenção de integrações entre sistemas e APIs, otimizando o fluxo de dados.</li>
+        </ul>
+      </article>
+
+      <article class="exp-item">
+        <div class="row-head">
+          <span class="role">Software Engineer</span>
+          <span class="period">out de 2024 &ndash; mar de 2025</span>
+        </div>
+        <div class="company">Pris</div>
+        <ul class="bullets">
+          <li>Desenvolvimento full-stack de aplicação web SaaS B2B utilizando <strong>C#/.NET</strong> no backend e <strong>Angular</strong> com Sass no frontend.</li>
+          <li>Modelagem e manipulação de dados em <strong>SQL Server</strong> e atuação em pipelines de CI/CD no <strong>Azure DevOps</strong>.</li>
+          <li>Implementação de autenticação com <strong>Identity Provider (IdP)</strong> e testes unitários com xUnit para garantia de qualidade.</li>
+          <li>Atuação ágil (<strong>Scrum</strong>) com foco em escalabilidade e boas práticas de engenharia de software.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Educação &amp; Idiomas</h2>
+
+      <div class="edu-item row-head">
+        <span class="edu-title"><strong>Bacharelado em Ciência da Computação</strong> <span class="edu-detail">&mdash; Universidade FUMEC</span></span>
+        <span class="period">fev de 2024 &ndash; dez de 2027</span>
+      </div>
+      <div class="edu-item row-head">
+        <span class="edu-title"><strong>Curso de Inglês</strong> <span class="edu-detail">&mdash; CNA Itapecerica &middot; Leitura técnica e comunicação profissional</span></span>
+        <span class="period">2023 &ndash; 2024</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Projetos Selecionados</h2>
+
+      <article class="project-item">
+        <div class="row-head">
+          <span class="project-title">Kashi &mdash; Gestão Financeira Pessoal</span>
+          <span class="project-meta">Uso pessoal &middot; Em produção</span>
+        </div>
+        <p class="project-desc">
+          Sistema <em>notification-first</em> construído para uso diário com PWA em <strong>Next.js/TypeScript</strong>, <strong>Supabase PostgreSQL</strong> (Row Level Security forçado), app Android nativo em <strong>Kotlin</strong> (NotificationListener, WorkManager offline e criptografia Android Keystore AES-256-GCM) e reconciliação de extratos OFX/CSV/XLSX.
+        </p>
+      </article>
+
+      <article class="project-item">
+        <div class="row-head">
+          <span class="project-title">Clínica Fácil &mdash; Participação em Projeto</span>
+        </div>
+        <p class="project-desc">
+          Contribuição full-stack em plataforma web utilizando <strong>Java/Spring Boot</strong>, <strong>Next.js/TypeScript</strong> e infraestrutura em nuvem.
+        </p>
+      </article>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Habilidades</h2>
+      <div class="skills-grid">
+        <div class="skill-label">IA &amp; Agentes:</div>
+        <div>Context Engineering, Harness Engineering, Model Context Protocol (MCP), LLMs, Skills, Design de Tools &amp; Conectores, Orquestração de Agentes (Orca), AI-Native SDLC (AGENTS.md)</div>
+
+        <div class="skill-label">Frontend &amp; Mobile:</div>
+        <div>TypeScript, Next.js, React, Angular, JavaScript, Kotlin (Android), Tailwind CSS, Sass</div>
+
+        <div class="skill-label">Backend &amp; Dados:</div>
+        <div>C#, .NET, Java, Spring Boot, Node.js, REST APIs, PostgreSQL (Supabase/RLS), SQL Server, MySQL</div>
+
+        <div class="skill-label">Engenharia &amp; DevOps:</div>
+        <div>Git, GitHub, Azure DevOps (CI/CD), xUnit, Vitest, Identity Provider (IdP), Scrum</div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

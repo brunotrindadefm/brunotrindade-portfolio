@@ -13,6 +13,19 @@ interface LlmsModalProps {
   onAnnounce: (message: string) => void;
 }
 
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+function getFocusableElements(container: HTMLElement): HTMLElement[] {
+  return Array.from(
+    container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
+  ).filter(
+    (el) =>
+      !el.hasAttribute('disabled') &&
+      el.getAttribute('aria-hidden') !== 'true',
+  );
+}
+
 export function LlmsModal({
   isOpen,
   lang,
@@ -21,6 +34,7 @@ export function LlmsModal({
   onAnnounce,
 }: LlmsModalProps) {
   const [isCopied, setIsCopied] = useState(false);
+  const panelRef = useRef<HTMLDivElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
   const copyTimerRef = useRef<number | null>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
@@ -38,7 +52,34 @@ export function LlmsModal({
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
+        event.preventDefault();
         onClose();
+        return;
+      }
+
+      if (event.key === 'Tab') {
+        const panel = panelRef.current;
+        if (!panel) return;
+
+        const focusable = getFocusableElements(panel);
+        if (focusable.length === 0) {
+          event.preventDefault();
+          return;
+        }
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        const active = document.activeElement;
+
+        if (event.shiftKey) {
+          if (active === first || !panel.contains(active)) {
+            event.preventDefault();
+            last.focus();
+          }
+        } else if (active === last || !panel.contains(active)) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     };
 
@@ -87,7 +128,7 @@ export function LlmsModal({
         }
       }}
     >
-      <div className="modal-panel">
+      <div className="modal-panel" ref={panelRef}>
         <div className="modal-header">
           <div className="modal-title-group">
             <span className="modal-filename" id="llms-modal-title">
@@ -139,7 +180,12 @@ export function LlmsModal({
           <span>Vary: Accept</span>
         </div>
 
-        <div className="modal-body">
+        <div
+          className="modal-body"
+          tabIndex={0}
+          role="region"
+          aria-label={copy.llmsPreviewLabel}
+        >
           <pre className="llms-pre">{markdown}</pre>
         </div>
       </div>
