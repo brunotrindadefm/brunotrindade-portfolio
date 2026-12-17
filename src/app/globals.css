@@ -163,6 +163,9 @@ html.theme-ready .project-status,
 html.theme-ready .pipeline-box,
 html.theme-ready .pipeline-node,
 html.theme-ready .pipeline-detail,
+html.theme-ready .demo-card,
+html.theme-ready .demo-bar,
+html.theme-ready .demo-ctrl-btn,
 html.theme-ready .lang-switch,
 html.theme-ready .lang-btn,
 html.theme-ready .icon-btn,
@@ -723,6 +726,100 @@ html.theme-ready .modal-panel {
     color: var(--text-muted);
   }
 
+  /* Kashi Interactive Demo Video */
+  .demo-card {
+    margin: 18px 0 0;
+    background-color: var(--bg-pipeline-well);
+    border: 1px solid var(--border-subtle);
+    border-radius: 9px;
+    overflow: hidden;
+  }
+
+  .demo-card:has(.demo-stage-trigger:hover) {
+    border-color: var(--border-strong);
+  }
+
+  .demo-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    background-color: #06080E;
+    border-bottom: 1px solid var(--border-subtle);
+    overflow: hidden;
+  }
+
+  .demo-video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .demo-stage-trigger {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    background: transparent;
+    border: 0;
+  }
+
+  .demo-stage-trigger:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: -2px;
+    border-radius: 0;
+  }
+
+  .demo-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    padding: 9px 12px 9px 14px;
+    background-color: var(--bg-pipeline-well);
+  }
+
+  .demo-caption {
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+    min-width: 0;
+  }
+
+  .demo-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .demo-ctrl-btn {
+    height: 26px;
+    padding-inline: 9px;
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-pipeline-node);
+    border: 1px solid var(--border-control);
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .demo-ctrl-btn:hover {
+    color: var(--text-primary);
+    border-color: var(--border-strong);
+    background-color: var(--bg-hover);
+  }
+
+  .demo-card + .pipeline-box {
+    margin-top: 14px;
+  }
+
   /* Kashi Interactive Architecture Pipeline */
   .pipeline-box {
     margin-top: 20px;
@@ -998,6 +1095,12 @@ html.theme-ready .modal-panel {
     transition: transform 160ms ease;
   }
 
+  .modal-panel--media {
+    width: min(1040px, 94vw, calc((90vh - 88px) * 1.6));
+    max-width: 1040px;
+    max-height: 92vh;
+  }
+
   .modal-backdrop.is-open .modal-panel {
     transform: translateY(0);
   }
@@ -1020,6 +1123,14 @@ html.theme-ready .modal-panel {
     font-family: var(--font-mono);
     font-size: 13px;
     font-weight: 500;
+    color: var(--text-primary);
+    display: block;
+  }
+
+  .modal-title {
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: -0.012em;
     color: var(--text-primary);
     display: block;
   }
@@ -1069,6 +1180,20 @@ html.theme-ready .modal-panel {
     color: var(--text-secondary);
     white-space: pre-wrap;
     overflow-wrap: anywhere;
+  }
+
+  .modal-media-body {
+    background-color: #06080E;
+    line-height: 0;
+    overflow: hidden;
+  }
+
+  .modal-demo-video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    background-color: #06080E;
   }
 }
 
@@ -1121,6 +1246,16 @@ html.theme-ready .modal-panel {
 
   .pipeline-box {
     padding: 12px;
+  }
+
+  .demo-bar {
+    flex-wrap: wrap;
+    padding: 9px 12px;
+    gap: 8px 10px;
+  }
+
+  .demo-controls {
+    margin-left: auto;
   }
 
   .section-heading {
@@ -1183,6 +1318,19 @@ html.theme-ready .modal-panel {
     width: 100%;
     justify-content: flex-end;
     flex-wrap: wrap;
+  }
+
+  .modal-panel--media {
+    width: 100%;
+    max-width: 96vw;
+  }
+
+  .modal-panel--media .modal-header {
+    flex-wrap: nowrap;
+  }
+
+  .modal-panel--media .modal-actions {
+    width: auto;
   }
 }
 

@@ -1,7 +1,11 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import nextConfig from '../../next.config';
 import {
   EDUCATION,
   EXPERIENCES,
+  KASHI_DEMO_MEDIA,
   KASHI_PIPELINE_STAGES,
   PROFILE,
   STACK_LAYERS,
@@ -107,5 +111,32 @@ describe('portfolio content and metadata', () => {
     expect(person.jobTitle).toBe('Product Engineer');
     expect(person.worksFor?.name).toBe('Morada.ai');
     expect(person.sameAs).toEqual([PROFILE.githubUrl, PROFILE.linkedinUrl]);
+  });
+
+  it('ships valid Kashi demo media assets and CSP allowances', async () => {
+    expect(KASHI_DEMO_MEDIA.width).toBe(1440);
+    expect(KASHI_DEMO_MEDIA.height).toBe(900);
+    expect(KASHI_DEMO_MEDIA.durationSeconds).toBeGreaterThan(0);
+
+    const publicDir = path.resolve(process.cwd(), 'public');
+    for (const assetPath of [
+      KASHI_DEMO_MEDIA.webmPath,
+      KASHI_DEMO_MEDIA.mp4Path,
+      KASHI_DEMO_MEDIA.posterPath,
+    ]) {
+      expect(assetPath).toMatch(/^\/media\//);
+      const diskPath = path.join(publicDir, assetPath.replace(/^\//, ''));
+      const stat = fs.statSync(diskPath);
+      expect(stat.isFile()).toBe(true);
+      expect(stat.size).toBeGreaterThan(0);
+    }
+
+    const headerRules = (await nextConfig.headers?.()) ?? [];
+    const globalRule = headerRules.find((rule) => rule.source === '/:path*');
+    const cspHeader = globalRule?.headers.find(
+      (header) => header.key === 'Content-Security-Policy',
+    );
+    expect(cspHeader?.value).toContain("media-src 'self'");
+    expect(cspHeader?.value).toContain("img-src 'self'");
   });
 });

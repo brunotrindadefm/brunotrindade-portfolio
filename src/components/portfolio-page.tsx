@@ -24,8 +24,10 @@ import {
   GitHubIcon,
   LinkedInIcon,
 } from './icons';
+import { KashiDemo } from './kashi-demo';
 import { KashiPipeline } from './kashi-pipeline';
 import { LlmsModal } from './llms-modal';
+import { ProjectDemoModal } from './project-demo-modal';
 import { SiteHeader } from './site-header';
 
 interface PortfolioPageProps {
@@ -39,6 +41,7 @@ export function PortfolioPage({ siteUrl }: PortfolioPageProps) {
   const [heroEmailCopied, setHeroEmailCopied] = useState(false);
   const [footerEmailCopied, setFooterEmailCopied] = useState(false);
   const [isLlmsOpen, setIsLlmsOpen] = useState(false);
+  const [isKashiDemoOpen, setIsKashiDemoOpen] = useState(false);
   const [liveAnnouncement, setLiveAnnouncement] = useState('');
 
   const heroCopyTimerRef = useRef<number | null>(null);
@@ -125,6 +128,14 @@ export function PortfolioPage({ siteUrl }: PortfolioPageProps) {
 
   const handleCloseLlms = useCallback(() => {
     setIsLlmsOpen(false);
+  }, []);
+
+  const handleOpenKashiDemo = useCallback(() => {
+    setIsKashiDemoOpen(true);
+  }, []);
+
+  const handleCloseKashiDemo = useCallback(() => {
+    setIsKashiDemoOpen(false);
   }, []);
 
   return (
@@ -277,6 +288,12 @@ export function PortfolioPage({ siteUrl }: PortfolioPageProps) {
 
               <p className="project-desc">{copy.projKashiDesc}</p>
 
+              <KashiDemo
+                lang={lang}
+                isModalOpen={isKashiDemoOpen}
+                onOpenModal={handleOpenKashiDemo}
+              />
+
               <KashiPipeline lang={lang} />
             </article>
 
@@ -416,6 +433,12 @@ export function PortfolioPage({ siteUrl }: PortfolioPageProps) {
         markdown={llmsMarkdown}
         onClose={handleCloseLlms}
         onAnnounce={announce}
+      />
+
+      <ProjectDemoModal
+        isOpen={isKashiDemoOpen}
+        lang={lang}
+        onClose={handleCloseKashiDemo}
       />
 
       <div className="sr-only" aria-live="polite">
