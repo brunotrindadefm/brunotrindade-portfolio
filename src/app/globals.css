@@ -726,6 +726,27 @@ html.theme-ready .modal-panel {
     color: var(--text-muted);
   }
 
+  .project-stack--primary {
+    margin-top: 14px;
+  }
+
+  .project-links {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .project-link-ext {
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+
+  .btn-subtle:hover .project-link-ext {
+    color: var(--text-secondary);
+  }
+
   /* Kashi Interactive Demo Video */
   .demo-card {
     margin: 18px 0 0;
@@ -857,7 +878,7 @@ html.theme-ready .modal-panel {
   .pipeline-node {
     flex: 1 1 0;
     min-width: 0;
-    padding: 9px 10px;
+    padding: 8px 8px;
     text-align: left;
     background-color: var(--bg-pipeline-node);
     border: 1px solid var(--border-subtle);
@@ -902,12 +923,17 @@ html.theme-ready .modal-panel {
   }
 
   .pipeline-connector {
-    flex: 0 0 12px;
+    flex: 0 0 10px;
     display: flex;
     align-items: center;
     justify-content: center;
     color: var(--border-strong);
     user-select: none;
+  }
+
+  .pipeline-connector svg {
+    width: 10px;
+    height: 10px;
   }
 
   .pipeline-detail {

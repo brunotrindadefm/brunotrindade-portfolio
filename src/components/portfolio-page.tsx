@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   EDUCATION,
   EXPERIENCES,
+  KASHI_MCP,
   PROFILE,
   STACK_LAYERS,
   UI_COPY,
@@ -21,6 +22,7 @@ import {
   CheckIcon,
   CopyIcon,
   CvDocIcon,
+  ExternalLinkIcon,
   GitHubIcon,
   LinkedInIcon,
 } from './icons';
@@ -288,6 +290,32 @@ export function PortfolioPage({ siteUrl }: PortfolioPageProps) {
 
               <p className="project-desc">{copy.projKashiDesc}</p>
 
+              <div className="project-links">
+                <a
+                  className="btn-subtle"
+                  href={KASHI_MCP.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={copy.kashiMcpRepoAria}
+                >
+                  <GitHubIcon size={13} />
+                  <span>{copy.kashiMcpRepoLabel}</span>
+                  <ExternalLinkIcon size={11} className="project-link-ext" />
+                </a>
+
+                <a
+                  className="btn-subtle"
+                  href={KASHI_MCP.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={copy.kashiMcpLiveAria}
+                >
+                  <span className="status-dot" aria-hidden="true" />
+                  <span>{copy.kashiMcpLiveLabel}</span>
+                  <ExternalLinkIcon size={11} className="project-link-ext" />
+                </a>
+              </div>
+
               <KashiDemo
                 lang={lang}
                 isModalOpen={isKashiDemoOpen}
@@ -295,6 +323,10 @@ export function PortfolioPage({ siteUrl }: PortfolioPageProps) {
               />
 
               <KashiPipeline lang={lang} />
+
+              <p className="project-stack project-stack--primary">
+                {copy.projKashiStack}
+              </p>
             </article>
 
             <article className="project-panel project-panel--secondary">
