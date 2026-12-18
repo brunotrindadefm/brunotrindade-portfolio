@@ -1,6 +1,12 @@
 export type Locale = 'pt' | 'en';
 export type Theme = 'dark' | 'light';
-export type PipelineStageId = 'android' | 'webhook' | 'parser' | 'postgres' | 'pwa';
+export type PipelineStageId =
+  | 'android'
+  | 'webhook'
+  | 'parser'
+  | 'postgres'
+  | 'pwa'
+  | 'mcp';
 
 export interface LocalizedText {
   pt: string;
@@ -39,7 +45,12 @@ export interface StackLayer {
   items: LocalizedText;
 }
 
-export const PORTFOLIO_LAST_UPDATED = '2026-12-17';
+export const PORTFOLIO_LAST_UPDATED = '2026-12-18';
+
+export const KASHI_MCP = {
+  repoUrl: 'https://github.com/brunotrindadefm/kashi-mcp',
+  liveUrl: 'https://kashi-mcp.vercel.app',
+} as const;
 
 export const KASHI_DEMO_MEDIA = {
   webmPath: '/media/kashi-demo.webm',
@@ -101,6 +112,11 @@ export const UI_COPY: Record<
     projKashiTag: string;
     projKashiStatus: string;
     projKashiDesc: string;
+    projKashiStack: string;
+    kashiMcpRepoLabel: string;
+    kashiMcpRepoAria: string;
+    kashiMcpLiveLabel: string;
+    kashiMcpLiveAria: string;
     kashiDemoRegionLabel: string;
     kashiDemoCaption: string;
     kashiDemoPlay: string;
@@ -164,7 +180,13 @@ export const UI_COPY: Record<
     projKashiTag: 'Uso pessoal',
     projKashiStatus: 'Em produção',
     projKashiDesc:
-      'Sistema de gestão financeira pessoal que construí e uso diariamente. Captura automática de transações via app Android nativo em Kotlin (NotificationListener, WorkManager offline e Android Keystore AES-256-GCM), PWA em Next.js e TypeScript, Supabase PostgreSQL com RLS forçado e reconciliação de extratos OFX, CSV e XLSX.',
+      'Sistema de gestão financeira pessoal em uso diário: captura automática via app Android em Kotlin (NotificationListener, WorkManager offline e Android Keystore AES-256-GCM), PWA em Next.js e TypeScript, Supabase PostgreSQL com RLS, reconciliação OFX/CSV/XLSX e o servidor open-source kashi-mcp para assistentes de IA gerarem relatórios financeiros, analisarem gastos e recorrências e apoiarem a conciliação.',
+    projKashiStack:
+      'Kotlin (Android), Next.js, TypeScript, Supabase PostgreSQL (RLS), MCP, OAuth 2.1, OFX/CSV/XLSX',
+    kashiMcpRepoLabel: 'GitHub · kashi-mcp',
+    kashiMcpRepoAria: 'Repositório kashi-mcp no GitHub (abre em nova aba)',
+    kashiMcpLiveLabel: 'Servidor MCP',
+    kashiMcpLiveAria: 'Servidor kashi-mcp ao vivo (abre em nova aba)',
     kashiDemoRegionLabel: 'Demonstração interativa do Kashi',
     kashiDemoCaption: 'Demo interativa · 25s · dados fictícios',
     kashiDemoPlay: 'Reproduzir',
@@ -182,7 +204,7 @@ export const UI_COPY: Record<
     kashiDemoModalCloseAria: 'Fechar demonstração do Kashi',
     pipelineRegionLabel: 'Arquitetura de dados do Kashi',
     pipelineTrackLabel: 'Etapas da pipeline do Kashi',
-    pipelineTitle: 'Fluxo de captura e reconciliação',
+    pipelineTitle: 'Fluxo de captura, reconciliação e MCP',
     pipelineHint: 'Selecione uma etapa',
     projClinicaTag: 'Participação em projeto',
     projClinicaDesc:
@@ -234,7 +256,13 @@ export const UI_COPY: Record<
     projKashiTag: 'Personal project',
     projKashiStatus: 'In production',
     projKashiDesc:
-      'Personal finance management system I built and use daily. Automatic transaction capture via a native Android app in Kotlin (NotificationListener, offline WorkManager, and Android Keystore AES-256-GCM), a Next.js and TypeScript PWA, Supabase PostgreSQL with enforced RLS, and OFX, CSV, and XLSX statement reconciliation.',
+      'Personal finance system in daily use: automatic capture via a native Android app in Kotlin (NotificationListener, offline WorkManager, Android Keystore AES-256-GCM), a Next.js and TypeScript PWA, Supabase PostgreSQL with RLS, OFX/CSV/XLSX reconciliation, and the open-source kashi-mcp server so AI assistants can generate financial reports, analyze spending and recurring patterns, and assist with reconciliation.',
+    projKashiStack:
+      'Kotlin (Android), Next.js, TypeScript, Supabase PostgreSQL (RLS), MCP, OAuth 2.1, OFX/CSV/XLSX',
+    kashiMcpRepoLabel: 'GitHub · kashi-mcp',
+    kashiMcpRepoAria: 'kashi-mcp GitHub repository (opens in a new tab)',
+    kashiMcpLiveLabel: 'Live MCP',
+    kashiMcpLiveAria: 'Live kashi-mcp server (opens in a new tab)',
     kashiDemoRegionLabel: 'Interactive Kashi product demo',
     kashiDemoCaption: 'Interactive demo · 25s · synthetic data',
     kashiDemoPlay: 'Play',
@@ -251,7 +279,7 @@ export const UI_COPY: Record<
     kashiDemoModalCloseAria: 'Close Kashi product demo',
     pipelineRegionLabel: 'Kashi data architecture',
     pipelineTrackLabel: 'Kashi pipeline stages',
-    pipelineTitle: 'Capture and reconciliation flow',
+    pipelineTitle: 'Capture, reconciliation & MCP flow',
     pipelineHint: 'Select a stage',
     projClinicaTag: 'Project contribution',
     projClinicaDesc:
@@ -382,6 +410,19 @@ export const KASHI_PIPELINE_STAGES: PipelineStage[] = [
       en: 'Installable Next.js and TypeScript web app designed for fast daily review, categorization, and monthly closing.',
     },
   },
+  {
+    id: 'mcp',
+    name: 'MCP',
+    sub: { pt: 'OAuth 2.1', en: 'OAuth 2.1' },
+    detailLabel: {
+      pt: 'Servidor MCP (kashi-mcp)',
+      en: 'MCP Server (kashi-mcp)',
+    },
+    detailText: {
+      pt: 'Servidor open-source (Streamable HTTP na Vercel + stdio local) com OAuth 2.1 (RFC 9728) delegado ao Supabase Auth e PostgreSQL RLS sem privilégios elevados. Expõe 6 tools (4 leitura, 2 escrita) e o resource kashi://categories para relatórios financeiros, análise de gastos/recorrências e conciliação segura com aprovação HMAC-SHA256 em duas etapas.',
+      en: 'Open-source server (Streamable HTTP on Vercel + local stdio) with OAuth 2.1 (RFC 9728) delegated to Supabase Auth and zero-privilege PostgreSQL RLS. Exposes 6 tools (4 read, 2 write) and the kashi://categories resource for financial reports, spending/recurring insights, and safe reconciliation via stateless two-step HMAC-SHA256 write approval.',
+    },
+  },
 ];
 
 export const EDUCATION: EducationEntry[] = [
@@ -474,7 +515,8 @@ export function getLlmsMarkdown(lang: Locale, siteUrl: string): string {
       ),
       '',
       '## Projects',
-      `- **Kashi** (${copy.projKashiTag}, ${copy.projKashiStatus.toLowerCase()}): ${copy.projKashiDesc}`,
+      `- **Kashi** (${copy.projKashiTag}, ${copy.projKashiStatus.toLowerCase()}): ${copy.projKashiDesc} (${copy.projKashiStack}).`,
+      `  - **kashi-mcp** (open-source MCP server): Streamable HTTP (${KASHI_MCP.liveUrl}) and local stdio transport with OAuth 2.1 (RFC 9728) delegated to Supabase Auth and zero-privilege PostgreSQL RLS. Exposes 6 tools (4 read, 2 write) plus \`kashi://categories\` for financial reports, spending/recurring analysis, and safe reconciliation with stateless two-step HMAC-SHA256 write approval (no destructive delete tool). Source: ${KASHI_MCP.repoUrl}`,
       `- **Clínica Fácil** (${copy.projClinicaTag}): ${copy.projClinicaDesc} (${copy.projClinicaStack}).`,
       '',
       '## Core Stack',
@@ -509,7 +551,8 @@ export function getLlmsMarkdown(lang: Locale, siteUrl: string): string {
     ),
     '',
     '## Projetos',
-    `- **Kashi** (${copy.projKashiTag}, ${copy.projKashiStatus.toLowerCase()}): ${copy.projKashiDesc}`,
+    `- **Kashi** (${copy.projKashiTag}, ${copy.projKashiStatus.toLowerCase()}): ${copy.projKashiDesc} (${copy.projKashiStack}).`,
+    `  - **kashi-mcp** (servidor MCP open-source): Streamable HTTP (${KASHI_MCP.liveUrl}) e transporte stdio local com OAuth 2.1 (RFC 9728) delegado ao Supabase Auth e PostgreSQL RLS sem privilégios elevados. Expõe 6 tools (4 leitura, 2 escrita) e o resource \`kashi://categories\` para relatórios financeiros, análise de gastos/recorrências e conciliação segura com aprovação HMAC-SHA256 em duas etapas (sem tool destrutiva de exclusão). Código: ${KASHI_MCP.repoUrl}`,
     `- **Clínica Fácil** (${copy.projClinicaTag}): ${copy.projClinicaDesc} (${copy.projClinicaStack}).`,
     '',
     '## Stack Principal',
@@ -560,6 +603,10 @@ export function getPageMarkdown(lang: Locale, siteUrl: string): string {
       `### Kashi (${copy.projKashiTag} · ${copy.projKashiStatus})`,
       '',
       copy.projKashiDesc,
+      '',
+      `- Stack: ${copy.projKashiStack}`,
+      `- kashi-mcp (GitHub): ${KASHI_MCP.repoUrl}`,
+      `- kashi-mcp (Live MCP): ${KASHI_MCP.liveUrl}`,
       '',
       `#### ${copy.pipelineTitle}`,
       ...KASHI_PIPELINE_STAGES.map(
@@ -621,6 +668,10 @@ export function getPageMarkdown(lang: Locale, siteUrl: string): string {
     `### Kashi (${copy.projKashiTag} · ${copy.projKashiStatus})`,
     '',
     copy.projKashiDesc,
+    '',
+    `- Stack: ${copy.projKashiStack}`,
+    `- kashi-mcp (GitHub): ${KASHI_MCP.repoUrl}`,
+    `- kashi-mcp (Servidor MCP): ${KASHI_MCP.liveUrl}`,
     '',
     `#### ${copy.pipelineTitle}`,
     ...KASHI_PIPELINE_STAGES.map(

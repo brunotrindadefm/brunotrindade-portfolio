@@ -6,6 +6,7 @@ import {
   EDUCATION,
   EXPERIENCES,
   KASHI_DEMO_MEDIA,
+  KASHI_MCP,
   KASHI_PIPELINE_STAGES,
   PROFILE,
   STACK_LAYERS,
@@ -95,6 +96,44 @@ describe('portfolio content and metadata', () => {
       expect(layer.label.en.trim().length).toBeGreaterThan(0);
       expect(layer.items.pt.trim().length).toBeGreaterThan(0);
       expect(layer.items.en.trim().length).toBeGreaterThan(0);
+    }
+  });
+
+  it('showcases kashi-mcp with 6 pipeline stages, verified URLs, and PT/EN parity', () => {
+    expect(KASHI_MCP.repoUrl).toBe(
+      'https://github.com/brunotrindadefm/kashi-mcp',
+    );
+    expect(KASHI_MCP.liveUrl).toBe('https://kashi-mcp.vercel.app');
+
+    expect(KASHI_PIPELINE_STAGES).toHaveLength(6);
+    const mcpStage = KASHI_PIPELINE_STAGES[5];
+    expect(mcpStage?.id).toBe('mcp');
+    expect(mcpStage?.name).toBe('MCP');
+    expect(mcpStage?.sub.pt).toBe('OAuth 2.1');
+    expect(mcpStage?.sub.en).toBe('OAuth 2.1');
+    expect(mcpStage?.detailText.pt).toContain('OAuth 2.1');
+    expect(mcpStage?.detailText.pt).toContain('HMAC-SHA256');
+    expect(mcpStage?.detailText.en).toContain('OAuth 2.1');
+    expect(mcpStage?.detailText.en).toContain('HMAC-SHA256');
+
+    expect(UI_COPY.pt.projKashiDesc).toContain('kashi-mcp');
+    expect(UI_COPY.en.projKashiDesc).toContain('kashi-mcp');
+    expect(UI_COPY.pt.projKashiStack).toContain('MCP');
+    expect(UI_COPY.pt.projKashiStack).toContain('OAuth 2.1');
+    expect(UI_COPY.en.projKashiStack).toContain('MCP');
+    expect(UI_COPY.en.projKashiStack).toContain('OAuth 2.1');
+
+    for (const lang of ['pt', 'en'] as const) {
+      const llms = getLlmsMarkdown(lang, SITE_URL);
+      const page = getPageMarkdown(lang, SITE_URL);
+
+      for (const md of [llms, page]) {
+        expect(md).toContain('kashi-mcp');
+        expect(md).toContain(KASHI_MCP.repoUrl);
+        expect(md).toContain(KASHI_MCP.liveUrl);
+        expect(md).toContain('OAuth 2.1');
+        expect(md).toContain('HMAC-SHA256');
+      }
     }
   });
 

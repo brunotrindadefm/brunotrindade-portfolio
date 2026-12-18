@@ -18,6 +18,10 @@ describe('/llms.txt route', () => {
     expect(body).toContain('# Bruno Trindade');
     expect(body).toContain('## Resumo');
     expect(body).toContain('Product Engineer na Morada.ai');
+    expect(body).toContain('kashi-mcp');
+    expect(body).toContain('https://github.com/brunotrindadefm/kashi-mcp');
+    expect(body).toContain('https://kashi-mcp.vercel.app');
+    expect(body).toContain('HMAC-SHA256');
   });
 
   it('serves English markdown when ?lang=en is provided', async () => {
@@ -32,6 +36,10 @@ describe('/llms.txt route', () => {
     expect(response.headers.get('vary')).toBe('Accept');
     expect(body).toContain('## Overview');
     expect(body).toContain('Product Engineer at Morada.ai');
+    expect(body).toContain('kashi-mcp');
+    expect(body).toContain('https://github.com/brunotrindadefm/kashi-mcp');
+    expect(body).toContain('https://kashi-mcp.vercel.app');
+    expect(body).toContain('HMAC-SHA256');
   });
 
   it('falls back to Portuguese for unsupported lang query values', async () => {
@@ -59,6 +67,9 @@ describe('/index.md route', () => {
     expect(body).toContain('# Bruno Trindade — Product Engineer');
     expect(body).toContain('## Experiência');
     expect(body).toContain('### Kashi');
+    expect(body).toContain('6. **Servidor MCP (kashi-mcp)**');
+    expect(body).toContain('https://github.com/brunotrindadefm/kashi-mcp');
+    expect(body).toContain('https://kashi-mcp.vercel.app');
   });
 
   it('serves English full-page markdown when ?lang=en is provided', async () => {
@@ -73,5 +84,8 @@ describe('/index.md route', () => {
     expect(response.headers.get('vary')).toBe('Accept');
     expect(body).toContain('## Experience');
     expect(body).toContain('### Kashi');
+    expect(body).toContain('6. **MCP Server (kashi-mcp)**');
+    expect(body).toContain('https://github.com/brunotrindadefm/kashi-mcp');
+    expect(body).toContain('https://kashi-mcp.vercel.app');
   });
 });
