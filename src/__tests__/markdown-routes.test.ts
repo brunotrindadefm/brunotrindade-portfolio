@@ -2,6 +2,7 @@ import { NextRequest } from 'next/server';
 import { describe, expect, it } from 'vitest';
 import { GET as getIndexMd } from '@/app/index.md/route';
 import { GET as getLlmsTxt } from '@/app/llms.txt/route';
+import { PROJECTS } from '@/content/portfolio';
 
 describe('/llms.txt route', () => {
   it('serves Portuguese markdown by default with expected headers', async () => {
@@ -22,6 +23,13 @@ describe('/llms.txt route', () => {
     expect(body).toContain('https://github.com/brunotrindadefm/kashi-mcp');
     expect(body).toContain('https://kashi-mcp.vercel.app');
     expect(body).toContain('HMAC-SHA256');
+    expect(body).toContain('- **pchess**');
+    expect(body).toContain('https://github.com/brunotrindadefm/pchess');
+    expect(body).toContain('https://pchess-bt.vercel.app');
+    expect(body).toContain('- **Clínica Fácil**');
+    for (const project of PROJECTS) {
+      expect(body).toContain(`- **${project.name}**`);
+    }
   });
 
   it('serves English markdown when ?lang=en is provided', async () => {
@@ -40,6 +48,13 @@ describe('/llms.txt route', () => {
     expect(body).toContain('https://github.com/brunotrindadefm/kashi-mcp');
     expect(body).toContain('https://kashi-mcp.vercel.app');
     expect(body).toContain('HMAC-SHA256');
+    expect(body).toContain('- **pchess**');
+    expect(body).toContain('https://github.com/brunotrindadefm/pchess');
+    expect(body).toContain('https://pchess-bt.vercel.app');
+    expect(body).toContain('- **Clínica Fácil**');
+    for (const project of PROJECTS) {
+      expect(body).toContain(`- **${project.name}**`);
+    }
   });
 
   it('falls back to Portuguese for unsupported lang query values', async () => {
@@ -70,6 +85,13 @@ describe('/index.md route', () => {
     expect(body).toContain('6. **Servidor MCP (kashi-mcp)**');
     expect(body).toContain('https://github.com/brunotrindadefm/kashi-mcp');
     expect(body).toContain('https://kashi-mcp.vercel.app');
+    expect(body).toContain('### pchess');
+    expect(body).toContain('https://github.com/brunotrindadefm/pchess');
+    expect(body).toContain('https://pchess-bt.vercel.app');
+    expect(body).toContain('### Clínica Fácil');
+    for (const project of PROJECTS) {
+      expect(body).toContain(`### ${project.name}`);
+    }
   });
 
   it('serves English full-page markdown when ?lang=en is provided', async () => {
@@ -87,5 +109,12 @@ describe('/index.md route', () => {
     expect(body).toContain('6. **MCP Server (kashi-mcp)**');
     expect(body).toContain('https://github.com/brunotrindadefm/kashi-mcp');
     expect(body).toContain('https://kashi-mcp.vercel.app');
+    expect(body).toContain('### pchess');
+    expect(body).toContain('https://github.com/brunotrindadefm/pchess');
+    expect(body).toContain('https://pchess-bt.vercel.app');
+    expect(body).toContain('### Clínica Fácil');
+    for (const project of PROJECTS) {
+      expect(body).toContain(`### ${project.name}`);
+    }
   });
 });
