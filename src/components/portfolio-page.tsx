@@ -4,10 +4,11 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   EDUCATION,
   EXPERIENCES,
-  KASHI_MCP,
   PROFILE,
+  PROJECTS,
   STACK_LAYERS,
   UI_COPY,
+  formatProjectsCount,
   getLlmsMarkdown,
   type Locale,
 } from '@/content/portfolio';
@@ -22,13 +23,12 @@ import {
   CheckIcon,
   CopyIcon,
   CvDocIcon,
-  ExternalLinkIcon,
   GitHubIcon,
   LinkedInIcon,
 } from './icons';
-import { KashiDemo } from './kashi-demo';
-import { KashiPipeline } from './kashi-pipeline';
 import { LlmsModal } from './llms-modal';
+import { ProjectCard } from './project-card';
+import { PROJECT_DEMO_MODAL_ID } from './project-demo';
 import { ProjectDemoModal } from './project-demo-modal';
 import { SiteHeader } from './site-header';
 
@@ -43,7 +43,10 @@ export function PortfolioPage({ siteUrl }: PortfolioPageProps) {
   const [heroEmailCopied, setHeroEmailCopied] = useState(false);
   const [footerEmailCopied, setFooterEmailCopied] = useState(false);
   const [isLlmsOpen, setIsLlmsOpen] = useState(false);
-  const [isKashiDemoOpen, setIsKashiDemoOpen] = useState(false);
+  const [activeDemoProjectId, setActiveDemoProjectId] = useState<string | null>(
+    null,
+  );
+  const [isDemoModalOpen, setIsDemoModalOpen] = useState(false);
   const [liveAnnouncement, setLiveAnnouncement] = useState('');
 
   const heroCopyTimerRef = useRef<number | null>(null);
@@ -52,6 +55,11 @@ export function PortfolioPage({ siteUrl }: PortfolioPageProps) {
 
   const copy = UI_COPY[lang];
   const llmsMarkdown = getLlmsMarkdown(lang, siteUrl);
+  const activeDemoProject = activeDemoProjectId
+    ? (PROJECTS.find(
+        (project) => project.id === activeDemoProjectId && project.demo,
+      ) ?? null)
+    : null;
 
   useEffect(() => {
     document.title = copy.pageTitle;
@@ -132,12 +140,13 @@ export function PortfolioPage({ siteUrl }: PortfolioPageProps) {
     setIsLlmsOpen(false);
   }, []);
 
-  const handleOpenKashiDemo = useCallback(() => {
-    setIsKashiDemoOpen(true);
+  const handleOpenProjectDemo = useCallback((projectId: string) => {
+    setActiveDemoProjectId(projectId);
+    setIsDemoModalOpen(true);
   }, []);
 
-  const handleCloseKashiDemo = useCallback(() => {
-    setIsKashiDemoOpen(false);
+  const handleCloseProjectDemo = useCallback(() => {
+    setIsDemoModalOpen(false);
   }, []);
 
   return (
@@ -272,73 +281,22 @@ export function PortfolioPage({ siteUrl }: PortfolioPageProps) {
               </h2>
               <p className="projects-subtitle">{copy.projectsSubtitle}</p>
             </div>
-            <span className="projects-count">{copy.projectsCount}</span>
+            <span className="projects-count">
+              {formatProjectsCount(PROJECTS.length, lang)}
+            </span>
           </div>
 
           <div className="projects-stack">
-            <article className="project-panel project-panel--primary">
-              <div className="project-panel-head">
-                <h3 className="project-title">Kashi</h3>
-                <div className="project-meta">
-                  <span className="project-tag">{copy.projKashiTag}</span>
-                  <span className="project-status">
-                    <span className="status-dot" aria-hidden="true" />
-                    <span>{copy.projKashiStatus}</span>
-                  </span>
-                </div>
-              </div>
-
-              <p className="project-desc">{copy.projKashiDesc}</p>
-
-              <div className="project-links">
-                <a
-                  className="btn-subtle"
-                  href={KASHI_MCP.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={copy.kashiMcpRepoAria}
-                >
-                  <GitHubIcon size={13} />
-                  <span>{copy.kashiMcpRepoLabel}</span>
-                  <ExternalLinkIcon size={11} className="project-link-ext" />
-                </a>
-
-                <a
-                  className="btn-subtle"
-                  href={KASHI_MCP.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={copy.kashiMcpLiveAria}
-                >
-                  <span className="status-dot" aria-hidden="true" />
-                  <span>{copy.kashiMcpLiveLabel}</span>
-                  <ExternalLinkIcon size={11} className="project-link-ext" />
-                </a>
-              </div>
-
-              <KashiDemo
+            {PROJECTS.map((project) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
                 lang={lang}
-                isModalOpen={isKashiDemoOpen}
-                onOpenModal={handleOpenKashiDemo}
+                isDemoModalOpen={isDemoModalOpen}
+                onOpenDemoModal={handleOpenProjectDemo}
+                demoModalId={PROJECT_DEMO_MODAL_ID}
               />
-
-              <KashiPipeline lang={lang} />
-
-              <p className="project-stack project-stack--primary">
-                {copy.projKashiStack}
-              </p>
-            </article>
-
-            <article className="project-panel project-panel--secondary">
-              <div className="project-panel-head">
-                <h3 className="project-title">Clínica Fácil</h3>
-                <span className="project-tag project-tag--quiet">
-                  {copy.projClinicaTag}
-                </span>
-              </div>
-              <p className="project-desc">{copy.projClinicaDesc}</p>
-              <p className="project-stack">{copy.projClinicaStack}</p>
-            </article>
+            ))}
           </div>
         </section>
 
@@ -468,9 +426,12 @@ export function PortfolioPage({ siteUrl }: PortfolioPageProps) {
       />
 
       <ProjectDemoModal
-        isOpen={isKashiDemoOpen}
+        projectId={activeDemoProject?.id ?? null}
+        demo={activeDemoProject?.demo ?? null}
+        isOpen={isDemoModalOpen}
         lang={lang}
-        onClose={handleCloseKashiDemo}
+        onClose={handleCloseProjectDemo}
+        modalId={PROJECT_DEMO_MODAL_ID}
       />
 
       <div className="sr-only" aria-live="polite">

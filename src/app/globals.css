@@ -632,6 +632,7 @@ html.theme-ready .modal-panel {
     background-color: var(--bg-surface);
     border: 1px solid var(--border-subtle);
     border-radius: 12px;
+    scroll-margin-top: 76px;
   }
 
   .project-panel--primary {
@@ -747,7 +748,7 @@ html.theme-ready .modal-panel {
     color: var(--text-secondary);
   }
 
-  /* Kashi Interactive Demo Video */
+  /* Project Interactive Demo Video */
   .demo-card {
     margin: 18px 0 0;
     background-color: var(--bg-pipeline-well);
@@ -841,7 +842,7 @@ html.theme-ready .modal-panel {
     margin-top: 14px;
   }
 
-  /* Kashi Interactive Architecture Pipeline */
+  /* Project Interactive Architecture Pipeline */
   .pipeline-box {
     margin-top: 20px;
     background-color: var(--bg-pipeline-well);
@@ -1122,7 +1123,7 @@ html.theme-ready .modal-panel {
   }
 
   .modal-panel--media {
-    width: min(1040px, 94vw, calc((90vh - 88px) * 1.6));
+    width: min(1040px, 94vw, calc((90vh - 88px) * var(--demo-aspect-ratio, 1.6)));
     max-width: 1040px;
     max-height: 92vh;
   }

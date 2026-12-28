@@ -5,19 +5,24 @@ import nextConfig from '../../next.config';
 import {
   EDUCATION,
   EXPERIENCES,
-  KASHI_DEMO_MEDIA,
-  KASHI_MCP,
-  KASHI_PIPELINE_STAGES,
   PROFILE,
+  PROJECTS,
   STACK_LAYERS,
   UI_COPY,
+  formatProjectsCount,
   getLlmsMarkdown,
   getPageMarkdown,
   getPortfolioJsonLd,
+  type LocalizedText,
 } from './portfolio';
 
 const SITE_URL = 'https://brunotrindade.vercel.app';
 const FORBIDDEN_PHONE_PATTERNS = ['9060-6032', '90606032', '(31)'];
+
+function expectLocalizedText(text: LocalizedText) {
+  expect(text.pt.trim().length).toBeGreaterThan(0);
+  expect(text.en.trim().length).toBeGreaterThan(0);
+}
 
 describe('portfolio content and metadata', () => {
   it('exposes sanitized profile links and contact fields', () => {
@@ -32,7 +37,7 @@ describe('portfolio content and metadata', () => {
       PROFILE,
       UI_COPY,
       EXPERIENCES,
-      KASHI_PIPELINE_STAGES,
+      PROJECTS,
       EDUCATION,
       STACK_LAYERS,
       llmsPt: getLlmsMarkdown('pt', SITE_URL),
@@ -65,48 +70,151 @@ describe('portfolio content and metadata', () => {
     }
 
     for (const exp of EXPERIENCES) {
-      expect(exp.period.pt.trim().length).toBeGreaterThan(0);
-      expect(exp.period.en.trim().length).toBeGreaterThan(0);
-      expect(exp.description.pt.trim().length).toBeGreaterThan(0);
-      expect(exp.description.en.trim().length).toBeGreaterThan(0);
-      expect(exp.stack.pt.trim().length).toBeGreaterThan(0);
-      expect(exp.stack.en.trim().length).toBeGreaterThan(0);
-    }
-
-    for (const stage of KASHI_PIPELINE_STAGES) {
-      expect(stage.sub.pt.trim().length).toBeGreaterThan(0);
-      expect(stage.sub.en.trim().length).toBeGreaterThan(0);
-      expect(stage.detailLabel.pt.trim().length).toBeGreaterThan(0);
-      expect(stage.detailLabel.en.trim().length).toBeGreaterThan(0);
-      expect(stage.detailText.pt.trim().length).toBeGreaterThan(0);
-      expect(stage.detailText.en.trim().length).toBeGreaterThan(0);
+      expectLocalizedText(exp.period);
+      expectLocalizedText(exp.description);
+      expectLocalizedText(exp.stack);
     }
 
     for (const edu of EDUCATION) {
-      expect(edu.title.pt.trim().length).toBeGreaterThan(0);
-      expect(edu.title.en.trim().length).toBeGreaterThan(0);
+      expectLocalizedText(edu.title);
       if (edu.note) {
-        expect(edu.note.pt.trim().length).toBeGreaterThan(0);
-        expect(edu.note.en.trim().length).toBeGreaterThan(0);
+        expectLocalizedText(edu.note);
       }
     }
 
     for (const layer of STACK_LAYERS) {
-      expect(layer.label.pt.trim().length).toBeGreaterThan(0);
-      expect(layer.label.en.trim().length).toBeGreaterThan(0);
-      expect(layer.items.pt.trim().length).toBeGreaterThan(0);
-      expect(layer.items.en.trim().length).toBeGreaterThan(0);
+      expectLocalizedText(layer.label);
+      expectLocalizedText(layer.items);
     }
   });
 
-  it('showcases kashi-mcp with 6 pipeline stages, verified URLs, and PT/EN parity', () => {
-    expect(KASHI_MCP.repoUrl).toBe(
-      'https://github.com/brunotrindadefm/kashi-mcp',
-    );
-    expect(KASHI_MCP.liveUrl).toBe('https://kashi-mcp.vercel.app');
+  it('validates every entry in PROJECTS with PT/EN parity, links, demos, pipelines, and markdown output', () => {
+    expect(PROJECTS.length).toBeGreaterThan(0);
 
-    expect(KASHI_PIPELINE_STAGES).toHaveLength(6);
-    const mcpStage = KASHI_PIPELINE_STAGES[5];
+    const publicDir = path.resolve(process.cwd(), 'public');
+    const pagePt = getPageMarkdown('pt', SITE_URL);
+    const pageEn = getPageMarkdown('en', SITE_URL);
+    const llmsPt = getLlmsMarkdown('pt', SITE_URL);
+    const llmsEn = getLlmsMarkdown('en', SITE_URL);
+
+    const projectIds = new Set<string>();
+
+    for (const project of PROJECTS) {
+      expect(project.id.trim().length).toBeGreaterThan(0);
+      expect(projectIds.has(project.id)).toBe(false);
+      projectIds.add(project.id);
+
+      expect(['primary', 'secondary']).toContain(project.tier);
+      expect(project.name.trim().length).toBeGreaterThan(0);
+      expectLocalizedText(project.tag);
+      if (project.status) {
+        expectLocalizedText(project.status);
+      }
+      expectLocalizedText(project.description);
+      expectLocalizedText(project.stack);
+
+      expect(llmsPt).toContain(project.name);
+      expect(llmsEn).toContain(project.name);
+      expect(pagePt).toContain(project.name);
+      expect(pageEn).toContain(project.name);
+
+      if (project.links) {
+        const linkIds = new Set<string>();
+        for (const link of project.links) {
+          expect(link.id.trim().length).toBeGreaterThan(0);
+          expect(linkIds.has(link.id)).toBe(false);
+          linkIds.add(link.id);
+
+          expect(['github', 'live', 'external']).toContain(link.kind);
+          expect(link.url).toMatch(/^https:\/\//);
+          expectLocalizedText(link.label);
+          expectLocalizedText(link.ariaLabel);
+          expectLocalizedText(link.markdownLabel);
+          expect(pagePt).toContain(link.url);
+          expect(pageEn).toContain(link.url);
+        }
+      }
+
+      if (project.demo) {
+        const { media } = project.demo;
+        expect(media.width).toBeGreaterThan(0);
+        expect(media.height).toBeGreaterThan(0);
+        expect(media.durationSeconds).toBeGreaterThan(0);
+
+        expectLocalizedText(project.demo.regionLabel);
+        expectLocalizedText(project.demo.caption);
+        expectLocalizedText(project.demo.playAria);
+        expectLocalizedText(project.demo.pauseAria);
+        expectLocalizedText(project.demo.expandAria);
+        expectLocalizedText(project.demo.videoLabel);
+        expectLocalizedText(project.demo.modalTitle);
+        expectLocalizedText(project.demo.modalSubtitle);
+        expectLocalizedText(project.demo.modalCloseAria);
+
+        for (const assetPath of [
+          media.webmPath,
+          media.mp4Path,
+          media.posterPath,
+        ]) {
+          expect(assetPath).toMatch(/^\/media\//);
+          const diskPath = path.join(publicDir, assetPath.replace(/^\//, ''));
+          const stat = fs.statSync(diskPath);
+          expect(stat.isFile()).toBe(true);
+          expect(stat.size).toBeGreaterThan(0);
+        }
+      }
+
+      if (project.pipeline) {
+        expectLocalizedText(project.pipeline.regionLabel);
+        expectLocalizedText(project.pipeline.trackLabel);
+        expectLocalizedText(project.pipeline.title);
+        expect(project.pipeline.stages.length).toBeGreaterThan(0);
+
+        const stageIds = new Set<string>();
+        for (const stage of project.pipeline.stages) {
+          expect(stage.id.trim().length).toBeGreaterThan(0);
+          expect(stageIds.has(stage.id)).toBe(false);
+          stageIds.add(stage.id);
+
+          expect(stage.name.trim().length).toBeGreaterThan(0);
+          expectLocalizedText(stage.sub);
+          expectLocalizedText(stage.detailLabel);
+          expectLocalizedText(stage.detailText);
+          expect(pagePt).toContain(stage.detailLabel.pt);
+          expect(pageEn).toContain(stage.detailLabel.en);
+        }
+      }
+
+      if (project.llmsDetails) {
+        for (const detail of project.llmsDetails) {
+          expectLocalizedText(detail);
+        }
+      }
+    }
+  });
+
+  it('formats localized project counts with proper singular and plural forms', () => {
+    expect(formatProjectsCount(1, 'pt')).toBe('1 projeto');
+    expect(formatProjectsCount(2, 'pt')).toBe('2 projetos');
+    expect(formatProjectsCount(1, 'en')).toBe('1 project');
+    expect(formatProjectsCount(3, 'en')).toBe('3 projects');
+  });
+
+  it('showcases Kashi and kashi-mcp with 6 pipeline stages, verified URLs, and PT/EN markdown parity', () => {
+    const kashi = PROJECTS.find((p) => p.id === 'kashi');
+    expect(kashi).toBeDefined();
+    if (!kashi) return;
+
+    const repoUrl = 'https://github.com/brunotrindadefm/kashi-mcp';
+    const liveUrl = 'https://kashi-mcp.vercel.app';
+
+    const repoLink = kashi.links?.find((link) => link.id === 'kashi-mcp-repo');
+    const liveLink = kashi.links?.find((link) => link.id === 'kashi-mcp-live');
+    expect(repoLink?.url).toBe(repoUrl);
+    expect(liveLink?.url).toBe(liveUrl);
+
+    expect(kashi.pipeline?.stages).toHaveLength(6);
+    const mcpStage = kashi.pipeline?.stages[5];
     expect(mcpStage?.id).toBe('mcp');
     expect(mcpStage?.name).toBe('MCP');
     expect(mcpStage?.sub.pt).toBe('OAuth 2.1');
@@ -116,12 +224,12 @@ describe('portfolio content and metadata', () => {
     expect(mcpStage?.detailText.en).toContain('OAuth 2.1');
     expect(mcpStage?.detailText.en).toContain('HMAC-SHA256');
 
-    expect(UI_COPY.pt.projKashiDesc).toContain('kashi-mcp');
-    expect(UI_COPY.en.projKashiDesc).toContain('kashi-mcp');
-    expect(UI_COPY.pt.projKashiStack).toContain('MCP');
-    expect(UI_COPY.pt.projKashiStack).toContain('OAuth 2.1');
-    expect(UI_COPY.en.projKashiStack).toContain('MCP');
-    expect(UI_COPY.en.projKashiStack).toContain('OAuth 2.1');
+    expect(kashi.description.pt).toContain('kashi-mcp');
+    expect(kashi.description.en).toContain('kashi-mcp');
+    expect(kashi.stack.pt).toContain('MCP');
+    expect(kashi.stack.pt).toContain('OAuth 2.1');
+    expect(kashi.stack.en).toContain('MCP');
+    expect(kashi.stack.en).toContain('OAuth 2.1');
 
     for (const lang of ['pt', 'en'] as const) {
       const llms = getLlmsMarkdown(lang, SITE_URL);
@@ -129,10 +237,54 @@ describe('portfolio content and metadata', () => {
 
       for (const md of [llms, page]) {
         expect(md).toContain('kashi-mcp');
-        expect(md).toContain(KASHI_MCP.repoUrl);
-        expect(md).toContain(KASHI_MCP.liveUrl);
+        expect(md).toContain(repoUrl);
+        expect(md).toContain(liveUrl);
         expect(md).toContain('OAuth 2.1');
         expect(md).toContain('HMAC-SHA256');
+      }
+    }
+  });
+
+  it('showcases pchess with 6 pipeline stages, live demo media, verified URLs, and PT/EN markdown parity', () => {
+    const pchess = PROJECTS.find((p) => p.id === 'pchess');
+    expect(pchess).toBeDefined();
+    if (!pchess) return;
+
+    const repoUrl = 'https://github.com/brunotrindadefm/pchess';
+    const liveUrl = 'https://pchess-bt.vercel.app';
+
+    expect(pchess.tier).toBe('primary');
+    expect(pchess.links?.find((link) => link.id === 'pchess-repo')?.url).toBe(
+      repoUrl,
+    );
+    expect(pchess.links?.find((link) => link.id === 'pchess-live')?.url).toBe(
+      liveUrl,
+    );
+
+    expect(pchess.demo?.media.width).toBe(1440);
+    expect(pchess.demo?.media.height).toBe(900);
+    expect(pchess.demo?.media.durationSeconds).toBe(25);
+
+    expect(pchess.pipeline?.stages).toHaveLength(6);
+    expect(pchess.pipeline?.stages.map((s) => s.id)).toEqual([
+      'etl',
+      'shards',
+      'indexeddb',
+      'stockfish',
+      'api',
+      'neon',
+    ]);
+
+    for (const lang of ['pt', 'en'] as const) {
+      const llms = getLlmsMarkdown(lang, SITE_URL);
+      const page = getPageMarkdown(lang, SITE_URL);
+
+      for (const md of [llms, page]) {
+        expect(md).toContain('pchess');
+        expect(md).toContain(repoUrl);
+        expect(md).toContain(liveUrl);
+        expect(md).toContain('Stockfish 19');
+        expect(md).toContain('Glicko-2');
       }
     }
   });
@@ -152,23 +304,11 @@ describe('portfolio content and metadata', () => {
     expect(person.sameAs).toEqual([PROFILE.githubUrl, PROFILE.linkedinUrl]);
   });
 
-  it('ships valid Kashi demo media assets and CSP allowances', async () => {
-    expect(KASHI_DEMO_MEDIA.width).toBe(1440);
-    expect(KASHI_DEMO_MEDIA.height).toBe(900);
-    expect(KASHI_DEMO_MEDIA.durationSeconds).toBeGreaterThan(0);
-
-    const publicDir = path.resolve(process.cwd(), 'public');
-    for (const assetPath of [
-      KASHI_DEMO_MEDIA.webmPath,
-      KASHI_DEMO_MEDIA.mp4Path,
-      KASHI_DEMO_MEDIA.posterPath,
-    ]) {
-      expect(assetPath).toMatch(/^\/media\//);
-      const diskPath = path.join(publicDir, assetPath.replace(/^\//, ''));
-      const stat = fs.statSync(diskPath);
-      expect(stat.isFile()).toBe(true);
-      expect(stat.size).toBeGreaterThan(0);
-    }
+  it('ships valid Kashi demo media dimensions and CSP allowances', async () => {
+    const kashi = PROJECTS.find((p) => p.id === 'kashi');
+    expect(kashi?.demo?.media.width).toBe(1440);
+    expect(kashi?.demo?.media.height).toBe(900);
+    expect(kashi?.demo?.media.durationSeconds).toBeGreaterThan(0);
 
     const headerRules = (await nextConfig.headers?.()) ?? [];
     const globalRule = headerRules.find((rule) => rule.source === '/:path*');

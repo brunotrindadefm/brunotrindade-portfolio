@@ -1,12 +1,7 @@
 export type Locale = 'pt' | 'en';
 export type Theme = 'dark' | 'light';
-export type PipelineStageId =
-  | 'android'
-  | 'webhook'
-  | 'parser'
-  | 'postgres'
-  | 'pwa'
-  | 'mcp';
+export type ProjectTier = 'primary' | 'secondary';
+export type ProjectLinkKind = 'github' | 'live' | 'external';
 
 export interface LocalizedText {
   pt: string;
@@ -23,12 +18,64 @@ export interface ExperienceEntry {
   stack: LocalizedText;
 }
 
-export interface PipelineStage {
-  id: PipelineStageId;
+export interface ProjectLink {
+  id: string;
+  kind: ProjectLinkKind;
+  label: LocalizedText;
+  ariaLabel: LocalizedText;
+  url: string;
+  markdownLabel: LocalizedText;
+}
+
+export interface ProjectDemoMedia {
+  webmPath: string;
+  mp4Path: string;
+  posterPath: string;
+  width: number;
+  height: number;
+  durationSeconds: number;
+}
+
+export interface ProjectDemoData {
+  media: ProjectDemoMedia;
+  regionLabel: LocalizedText;
+  caption: LocalizedText;
+  playAria: LocalizedText;
+  pauseAria: LocalizedText;
+  expandAria: LocalizedText;
+  videoLabel: LocalizedText;
+  modalTitle: LocalizedText;
+  modalSubtitle: LocalizedText;
+  modalCloseAria: LocalizedText;
+}
+
+export interface ProjectPipelineStage {
+  id: string;
   name: string;
   sub: LocalizedText;
   detailLabel: LocalizedText;
   detailText: LocalizedText;
+}
+
+export interface ProjectPipelineData {
+  regionLabel: LocalizedText;
+  trackLabel: LocalizedText;
+  title: LocalizedText;
+  stages: ProjectPipelineStage[];
+}
+
+export interface ProjectEntry {
+  id: string;
+  name: string;
+  tier: ProjectTier;
+  tag: LocalizedText;
+  status?: LocalizedText;
+  description: LocalizedText;
+  stack: LocalizedText;
+  links?: ProjectLink[];
+  demo?: ProjectDemoData;
+  pipeline?: ProjectPipelineData;
+  llmsDetails?: LocalizedText[];
 }
 
 export interface EducationEntry {
@@ -45,21 +92,14 @@ export interface StackLayer {
   items: LocalizedText;
 }
 
-export const PORTFOLIO_LAST_UPDATED = '2026-12-18';
+export const PORTFOLIO_LAST_UPDATED = '2026-12-28';
 
-export const KASHI_MCP = {
-  repoUrl: 'https://github.com/brunotrindadefm/kashi-mcp',
-  liveUrl: 'https://kashi-mcp.vercel.app',
-} as const;
-
-export const KASHI_DEMO_MEDIA = {
-  webmPath: '/media/kashi-demo.webm',
-  mp4Path: '/media/kashi-demo.mp4',
-  posterPath: '/media/kashi-demo-poster.webp',
-  width: 1440,
-  height: 900,
-  durationSeconds: 25,
-} as const;
+export function formatProjectsCount(count: number, lang: Locale): string {
+  if (lang === 'en') {
+    return `${count} ${count === 1 ? 'project' : 'projects'}`;
+  }
+  return `${count} ${count === 1 ? 'projeto' : 'projetos'}`;
+}
 
 export const PROFILE = {
   name: 'Bruno Trindade',
@@ -108,35 +148,11 @@ export const UI_COPY: Record<
     secExperience: string;
     secProjects: string;
     projectsSubtitle: string;
-    projectsCount: string;
-    projKashiTag: string;
-    projKashiStatus: string;
-    projKashiDesc: string;
-    projKashiStack: string;
-    kashiMcpRepoLabel: string;
-    kashiMcpRepoAria: string;
-    kashiMcpLiveLabel: string;
-    kashiMcpLiveAria: string;
-    kashiDemoRegionLabel: string;
-    kashiDemoCaption: string;
-    kashiDemoPlay: string;
-    kashiDemoPause: string;
-    kashiDemoPlayAria: string;
-    kashiDemoPauseAria: string;
-    kashiDemoExpand: string;
-    kashiDemoExpandAria: string;
-    kashiDemoVideoLabel: string;
-    kashiDemoFallback: string;
-    kashiDemoModalTitle: string;
-    kashiDemoModalSubtitle: string;
-    kashiDemoModalCloseAria: string;
-    pipelineRegionLabel: string;
-    pipelineTrackLabel: string;
-    pipelineTitle: string;
+    demoPlay: string;
+    demoPause: string;
+    demoExpand: string;
+    demoFallback: string;
     pipelineHint: string;
-    projClinicaTag: string;
-    projClinicaDesc: string;
-    projClinicaStack: string;
     secFocus: string;
     labelCurrentFocus: string;
     focusDesc: string;
@@ -175,41 +191,13 @@ export const UI_COPY: Record<
     secExperience: 'Experiência',
     secProjects: 'Projetos',
     projectsSubtitle:
-      'Produto autoral em uso diário e participação técnica em plataforma full-stack.',
-    projectsCount: '2 projetos',
-    projKashiTag: 'Uso pessoal',
-    projKashiStatus: 'Em produção',
-    projKashiDesc:
-      'Sistema de gestão financeira pessoal em uso diário: captura automática via app Android em Kotlin (NotificationListener, WorkManager offline e Android Keystore AES-256-GCM), PWA em Next.js e TypeScript, Supabase PostgreSQL com RLS, reconciliação OFX/CSV/XLSX e o servidor open-source kashi-mcp para assistentes de IA gerarem relatórios financeiros, analisarem gastos e recorrências e apoiarem a conciliação.',
-    projKashiStack:
-      'Kotlin (Android), Next.js, TypeScript, Supabase PostgreSQL (RLS), MCP, OAuth 2.1, OFX/CSV/XLSX',
-    kashiMcpRepoLabel: 'GitHub · kashi-mcp',
-    kashiMcpRepoAria: 'Repositório kashi-mcp no GitHub (abre em nova aba)',
-    kashiMcpLiveLabel: 'Servidor MCP',
-    kashiMcpLiveAria: 'Servidor kashi-mcp ao vivo (abre em nova aba)',
-    kashiDemoRegionLabel: 'Demonstração interativa do Kashi',
-    kashiDemoCaption: 'Demo interativa · 25s · dados fictícios',
-    kashiDemoPlay: 'Reproduzir',
-    kashiDemoPause: 'Pausar',
-    kashiDemoPlayAria: 'Reproduzir prévia do Kashi',
-    kashiDemoPauseAria: 'Pausar prévia do Kashi',
-    kashiDemoExpand: 'Expandir',
-    kashiDemoExpandAria: 'Expandir vídeo de demonstração do Kashi',
-    kashiDemoVideoLabel:
-      'Vídeo de demonstração do aplicativo Kashi com dados fictícios',
-    kashiDemoFallback:
+      'Produtos autorais em produção e participação técnica em plataforma full-stack.',
+    demoPlay: 'Reproduzir',
+    demoPause: 'Pausar',
+    demoExpand: 'Expandir',
+    demoFallback:
       'Seu navegador não suporta a reprodução de vídeo HTML5.',
-    kashiDemoModalTitle: 'Kashi — Demo do produto',
-    kashiDemoModalSubtitle: 'Conta demo com dados sintéticos',
-    kashiDemoModalCloseAria: 'Fechar demonstração do Kashi',
-    pipelineRegionLabel: 'Arquitetura de dados do Kashi',
-    pipelineTrackLabel: 'Etapas da pipeline do Kashi',
-    pipelineTitle: 'Fluxo de captura, reconciliação e MCP',
     pipelineHint: 'Selecione uma etapa',
-    projClinicaTag: 'Participação em projeto',
-    projClinicaDesc:
-      'Participação no desenvolvimento full-stack da plataforma, atuando com Java e Spring Boot no backend, Next.js e TypeScript na interface web e infraestrutura em nuvem.',
-    projClinicaStack: 'Java, Spring Boot, Next.js, TypeScript, nuvem',
     secFocus: 'Atuação e base técnica',
     labelCurrentFocus: 'Foco atual',
     focusDesc:
@@ -251,40 +239,12 @@ export const UI_COPY: Record<
     secExperience: 'Experience',
     secProjects: 'Projects',
     projectsSubtitle:
-      'Self-built daily-driver product and full-stack platform contribution.',
-    projectsCount: '2 projects',
-    projKashiTag: 'Personal project',
-    projKashiStatus: 'In production',
-    projKashiDesc:
-      'Personal finance system in daily use: automatic capture via a native Android app in Kotlin (NotificationListener, offline WorkManager, Android Keystore AES-256-GCM), a Next.js and TypeScript PWA, Supabase PostgreSQL with RLS, OFX/CSV/XLSX reconciliation, and the open-source kashi-mcp server so AI assistants can generate financial reports, analyze spending and recurring patterns, and assist with reconciliation.',
-    projKashiStack:
-      'Kotlin (Android), Next.js, TypeScript, Supabase PostgreSQL (RLS), MCP, OAuth 2.1, OFX/CSV/XLSX',
-    kashiMcpRepoLabel: 'GitHub · kashi-mcp',
-    kashiMcpRepoAria: 'kashi-mcp GitHub repository (opens in a new tab)',
-    kashiMcpLiveLabel: 'Live MCP',
-    kashiMcpLiveAria: 'Live kashi-mcp server (opens in a new tab)',
-    kashiDemoRegionLabel: 'Interactive Kashi product demo',
-    kashiDemoCaption: 'Interactive demo · 25s · synthetic data',
-    kashiDemoPlay: 'Play',
-    kashiDemoPause: 'Pause',
-    kashiDemoPlayAria: 'Play Kashi preview',
-    kashiDemoPauseAria: 'Pause Kashi preview',
-    kashiDemoExpand: 'Expand',
-    kashiDemoExpandAria: 'Expand Kashi product demo video',
-    kashiDemoVideoLabel:
-      'Kashi product demonstration video with synthetic data',
-    kashiDemoFallback: 'Your browser does not support HTML5 video playback.',
-    kashiDemoModalTitle: 'Kashi — Product demo',
-    kashiDemoModalSubtitle: 'Demo account with synthetic data',
-    kashiDemoModalCloseAria: 'Close Kashi product demo',
-    pipelineRegionLabel: 'Kashi data architecture',
-    pipelineTrackLabel: 'Kashi pipeline stages',
-    pipelineTitle: 'Capture, reconciliation & MCP flow',
+      'Self-built products in production and full-stack platform contribution.',
+    demoPlay: 'Play',
+    demoPause: 'Pause',
+    demoExpand: 'Expand',
+    demoFallback: 'Your browser does not support HTML5 video playback.',
     pipelineHint: 'Select a stage',
-    projClinicaTag: 'Project contribution',
-    projClinicaDesc:
-      'Contributed to full-stack development across a Java and Spring Boot backend, a Next.js and TypeScript web interface, and cloud infrastructure.',
-    projClinicaStack: 'Java, Spring Boot, Next.js, TypeScript, cloud',
     secFocus: 'Background & stack',
     labelCurrentFocus: 'Current focus',
     focusDesc:
@@ -359,68 +319,416 @@ export const EXPERIENCES: ExperienceEntry[] = [
   },
 ];
 
-export const KASHI_PIPELINE_STAGES: PipelineStage[] = [
+export const PROJECTS: ProjectEntry[] = [
   {
-    id: 'android',
-    name: 'Android',
-    sub: { pt: 'Kotlin', en: 'Kotlin' },
-    detailLabel: { pt: 'Android (Kotlin)', en: 'Android (Kotlin)' },
-    detailText: {
-      pt: 'NotificationListener captura notificações bancárias, enfileira offline com WorkManager e protege credenciais via Android Keystore (AES-256-GCM).',
-      en: 'NotificationListener captures banking notifications, queues offline with WorkManager, and protects credentials via Android Keystore (AES-256-GCM).',
+    id: 'kashi',
+    name: 'Kashi',
+    tier: 'primary',
+    tag: {
+      pt: 'Uso pessoal',
+      en: 'Personal project',
     },
+    status: {
+      pt: 'Em produção',
+      en: 'In production',
+    },
+    description: {
+      pt: 'Sistema de gestão financeira pessoal em uso diário: captura automática via app Android em Kotlin (NotificationListener, WorkManager offline e Android Keystore AES-256-GCM), PWA em Next.js e TypeScript, Supabase PostgreSQL com RLS, reconciliação OFX/CSV/XLSX e o servidor open-source kashi-mcp para assistentes de IA gerarem relatórios financeiros, analisarem gastos e recorrências e apoiarem a conciliação.',
+      en: 'Personal finance system in daily use: automatic capture via a native Android app in Kotlin (NotificationListener, offline WorkManager, Android Keystore AES-256-GCM), a Next.js and TypeScript PWA, Supabase PostgreSQL with RLS, OFX/CSV/XLSX reconciliation, and the open-source kashi-mcp server so AI assistants can generate financial reports, analyze spending and recurring patterns, and assist with reconciliation.',
+    },
+    stack: {
+      pt: 'Kotlin (Android), Next.js, TypeScript, Supabase PostgreSQL (RLS), MCP, OAuth 2.1, OFX/CSV/XLSX',
+      en: 'Kotlin (Android), Next.js, TypeScript, Supabase PostgreSQL (RLS), MCP, OAuth 2.1, OFX/CSV/XLSX',
+    },
+    links: [
+      {
+        id: 'kashi-mcp-repo',
+        kind: 'github',
+        label: {
+          pt: 'GitHub · kashi-mcp',
+          en: 'GitHub · kashi-mcp',
+        },
+        ariaLabel: {
+          pt: 'Repositório kashi-mcp no GitHub (abre em nova aba)',
+          en: 'kashi-mcp GitHub repository (opens in a new tab)',
+        },
+        url: 'https://github.com/brunotrindadefm/kashi-mcp',
+        markdownLabel: {
+          pt: 'kashi-mcp (GitHub)',
+          en: 'kashi-mcp (GitHub)',
+        },
+      },
+      {
+        id: 'kashi-mcp-live',
+        kind: 'live',
+        label: {
+          pt: 'Servidor MCP',
+          en: 'Live MCP',
+        },
+        ariaLabel: {
+          pt: 'Servidor kashi-mcp ao vivo (abre em nova aba)',
+          en: 'Live kashi-mcp server (opens in a new tab)',
+        },
+        url: 'https://kashi-mcp.vercel.app',
+        markdownLabel: {
+          pt: 'kashi-mcp (Servidor MCP)',
+          en: 'kashi-mcp (Live MCP)',
+        },
+      },
+    ],
+    demo: {
+      media: {
+        webmPath: '/media/kashi-demo.webm',
+        mp4Path: '/media/kashi-demo.mp4',
+        posterPath: '/media/kashi-demo-poster.webp',
+        width: 1440,
+        height: 900,
+        durationSeconds: 25,
+      },
+      regionLabel: {
+        pt: 'Demonstração interativa do Kashi',
+        en: 'Interactive Kashi product demo',
+      },
+      caption: {
+        pt: 'Demo interativa · 25s · dados fictícios',
+        en: 'Interactive demo · 25s · synthetic data',
+      },
+      playAria: {
+        pt: 'Reproduzir prévia do Kashi',
+        en: 'Play Kashi preview',
+      },
+      pauseAria: {
+        pt: 'Pausar prévia do Kashi',
+        en: 'Pause Kashi preview',
+      },
+      expandAria: {
+        pt: 'Expandir vídeo de demonstração do Kashi',
+        en: 'Expand Kashi product demo video',
+      },
+      videoLabel: {
+        pt: 'Vídeo de demonstração do aplicativo Kashi com dados fictícios',
+        en: 'Kashi product demonstration video with synthetic data',
+      },
+      modalTitle: {
+        pt: 'Kashi — Demo do produto',
+        en: 'Kashi — Product demo',
+      },
+      modalSubtitle: {
+        pt: 'Conta demo com dados sintéticos',
+        en: 'Demo account with synthetic data',
+      },
+      modalCloseAria: {
+        pt: 'Fechar demonstração do Kashi',
+        en: 'Close Kashi product demo',
+      },
+    },
+    pipeline: {
+      regionLabel: {
+        pt: 'Arquitetura de dados do Kashi',
+        en: 'Kashi data architecture',
+      },
+      trackLabel: {
+        pt: 'Etapas da pipeline do Kashi',
+        en: 'Kashi pipeline stages',
+      },
+      title: {
+        pt: 'Fluxo de captura, reconciliação e MCP',
+        en: 'Capture, reconciliation & MCP flow',
+      },
+      stages: [
+        {
+          id: 'android',
+          name: 'Android',
+          sub: { pt: 'Kotlin', en: 'Kotlin' },
+          detailLabel: { pt: 'Android (Kotlin)', en: 'Android (Kotlin)' },
+          detailText: {
+            pt: 'NotificationListener captura notificações bancárias, enfileira offline com WorkManager e protege credenciais via Android Keystore (AES-256-GCM).',
+            en: 'NotificationListener captures banking notifications, queues offline with WorkManager, and protects credentials via Android Keystore (AES-256-GCM).',
+          },
+        },
+        {
+          id: 'webhook',
+          name: 'Webhook',
+          sub: { pt: 'Seguro', en: 'Secure' },
+          detailLabel: { pt: 'Webhook seguro', en: 'Secure webhook' },
+          detailText: {
+            pt: 'Ingestão autenticada com validação de integridade do payload e idempotência para impedir lançamentos duplicados em retentativas.',
+            en: 'Authenticated ingestion endpoint with payload integrity checks and idempotency keys to prevent duplicates during offline retries.',
+          },
+        },
+        {
+          id: 'parser',
+          name: 'Parser',
+          sub: { pt: 'Classificador', en: 'Classifier' },
+          detailLabel: {
+            pt: 'Parser e Classificador',
+            en: 'Parser & Classifier',
+          },
+          detailText: {
+            pt: 'Normaliza valor, estabelecimento e meio de pagamento em tempo real e reconcilia importações de extratos OFX, CSV e XLSX.',
+            en: 'Normalizes amount, merchant, and payment method in real time while reconciling imported OFX, CSV, and XLSX bank statements.',
+          },
+        },
+        {
+          id: 'postgres',
+          name: 'Postgres',
+          sub: { pt: 'RLS', en: 'RLS' },
+          detailLabel: { pt: 'Postgres RLS', en: 'Postgres RLS' },
+          detailText: {
+            pt: 'Persistência relacional no Supabase PostgreSQL com Row Level Security forçado por usuário e histórico auditável de transações.',
+            en: 'Relational persistence on Supabase PostgreSQL with strict per-user Row Level Security and an auditable transaction ledger.',
+          },
+        },
+        {
+          id: 'pwa',
+          name: 'PWA',
+          sub: { pt: 'Next.js', en: 'Next.js' },
+          detailLabel: { pt: 'PWA (Next.js)', en: 'PWA (Next.js)' },
+          detailText: {
+            pt: 'Aplicação web instalável em Next.js e TypeScript desenhada para consulta diária rápida, categorização e fechamento mensal.',
+            en: 'Installable Next.js and TypeScript web app designed for fast daily review, categorization, and monthly closing.',
+          },
+        },
+        {
+          id: 'mcp',
+          name: 'MCP',
+          sub: { pt: 'OAuth 2.1', en: 'OAuth 2.1' },
+          detailLabel: {
+            pt: 'Servidor MCP (kashi-mcp)',
+            en: 'MCP Server (kashi-mcp)',
+          },
+          detailText: {
+            pt: 'Servidor open-source (Streamable HTTP na Vercel + stdio local) com OAuth 2.1 (RFC 9728) delegado ao Supabase Auth e PostgreSQL RLS sem privilégios elevados. Expõe 6 tools (4 leitura, 2 escrita) e o resource kashi://categories para relatórios financeiros, análise de gastos/recorrências e conciliação segura com aprovação HMAC-SHA256 em duas etapas.',
+            en: 'Open-source server (Streamable HTTP on Vercel + local stdio) with OAuth 2.1 (RFC 9728) delegated to Supabase Auth and zero-privilege PostgreSQL RLS. Exposes 6 tools (4 read, 2 write) and the kashi://categories resource for financial reports, spending/recurring insights, and safe reconciliation via stateless two-step HMAC-SHA256 write approval.',
+          },
+        },
+      ],
+    },
+    llmsDetails: [
+      {
+        pt: '**kashi-mcp** (servidor MCP open-source): Streamable HTTP (https://kashi-mcp.vercel.app) e transporte stdio local com OAuth 2.1 (RFC 9728) delegado ao Supabase Auth e PostgreSQL RLS sem privilégios elevados. Expõe 6 tools (4 leitura, 2 escrita) e o resource `kashi://categories` para relatórios financeiros, análise de gastos/recorrências e conciliação segura com aprovação HMAC-SHA256 em duas etapas (sem tool destrutiva de exclusão). Código: https://github.com/brunotrindadefm/kashi-mcp',
+        en: '**kashi-mcp** (open-source MCP server): Streamable HTTP (https://kashi-mcp.vercel.app) and local stdio transport with OAuth 2.1 (RFC 9728) delegated to Supabase Auth and zero-privilege PostgreSQL RLS. Exposes 6 tools (4 read, 2 write) plus `kashi://categories` for financial reports, spending/recurring analysis, and safe reconciliation with stateless two-step HMAC-SHA256 write approval (no destructive delete tool). Source: https://github.com/brunotrindadefm/kashi-mcp',
+      },
+    ],
   },
   {
-    id: 'webhook',
-    name: 'Webhook',
-    sub: { pt: 'Seguro', en: 'Secure' },
-    detailLabel: { pt: 'Webhook seguro', en: 'Secure webhook' },
-    detailText: {
-      pt: 'Ingestão autenticada com validação de integridade do payload e idempotência para impedir lançamentos duplicados em retentativas.',
-      en: 'Authenticated ingestion endpoint with payload integrity checks and idempotency keys to prevent duplicates during offline retries.',
+    id: 'pchess',
+    name: 'pchess',
+    tier: 'primary',
+    tag: {
+      pt: 'PWA open-source',
+      en: 'Open-source PWA',
     },
+    status: {
+      pt: 'Em produção',
+      en: 'In production',
+    },
+    description: {
+      pt: 'Plataforma PWA mobile-first e offline-first de puzzles ilimitados de xadrez, construída para rodar a custo zero em produção: pipeline ETL streaming em Node.js 24 sobre +6,2M problemas do Lichess gerando 150.000 puzzles em 100 shards JSON estáticos (~375 KB Brotli no carregamento inicial), rating Glicko-2, Puzzle Rush, 73 temas táticos, revisão espaçada (Leitner SRS), análise local com Stockfish 19 WASM em Web Worker e sincronização em Neon PostgreSQL.',
+      en: 'Mobile-first, offline-first PWA for unlimited chess puzzles built to run at zero monthly cost in production: a pure Node.js 24 streaming ETL pipeline over 6.2M+ Lichess puzzles generating 150,000 curated puzzles across 100 static JSON shards (~375 KB Brotli initial load), Glicko-2 rating, Puzzle Rush, 73 tactical themes, Leitner spaced-repetition review, client-side Stockfish 19 WASM analysis in a Web Worker, and Neon PostgreSQL sync.',
+    },
+    stack: {
+      pt: 'React 19, TypeScript, Vite PWA (Workbox), Tailwind CSS 4, Stockfish 19 (WASM), IndexedDB, Vercel Serverless, Neon PostgreSQL, Vitest, Playwright',
+      en: 'React 19, TypeScript, Vite PWA (Workbox), Tailwind CSS 4, Stockfish 19 (WASM), IndexedDB, Vercel Serverless, Neon PostgreSQL, Vitest, Playwright',
+    },
+    links: [
+      {
+        id: 'pchess-repo',
+        kind: 'github',
+        label: {
+          pt: 'GitHub · pchess',
+          en: 'GitHub · pchess',
+        },
+        ariaLabel: {
+          pt: 'Repositório pchess no GitHub (abre em nova aba)',
+          en: 'pchess GitHub repository (opens in a new tab)',
+        },
+        url: 'https://github.com/brunotrindadefm/pchess',
+        markdownLabel: {
+          pt: 'pchess (GitHub)',
+          en: 'pchess (GitHub)',
+        },
+      },
+      {
+        id: 'pchess-live',
+        kind: 'live',
+        label: {
+          pt: 'App ao vivo',
+          en: 'Live app',
+        },
+        ariaLabel: {
+          pt: 'Aplicação pchess ao vivo (abre em nova aba)',
+          en: 'Live pchess web app (opens in a new tab)',
+        },
+        url: 'https://pchess-bt.vercel.app',
+        markdownLabel: {
+          pt: 'pchess (App ao vivo)',
+          en: 'pchess (Live app)',
+        },
+      },
+    ],
+    demo: {
+      media: {
+        webmPath: '/media/pchess-demo.webm',
+        mp4Path: '/media/pchess-demo.mp4',
+        posterPath: '/media/pchess-demo-poster.webp',
+        width: 1440,
+        height: 900,
+        durationSeconds: 25,
+      },
+      regionLabel: {
+        pt: 'Demonstração interativa do pchess',
+        en: 'Interactive pchess product demo',
+      },
+      caption: {
+        pt: 'Demo interativa · 25s · app em produção',
+        en: 'Interactive demo · 25s · live production app',
+      },
+      playAria: {
+        pt: 'Reproduzir prévia do pchess',
+        en: 'Play pchess preview',
+      },
+      pauseAria: {
+        pt: 'Pausar prévia do pchess',
+        en: 'Pause pchess preview',
+      },
+      expandAria: {
+        pt: 'Expandir vídeo de demonstração do pchess',
+        en: 'Expand pchess product demo video',
+      },
+      videoLabel: {
+        pt: 'Vídeo de demonstração do aplicativo pchess em produção',
+        en: 'pchess live product demonstration video',
+      },
+      modalTitle: {
+        pt: 'pchess — Demo do produto',
+        en: 'pchess — Product demo',
+      },
+      modalSubtitle: {
+        pt: 'Sessão gravada em pchess-bt.vercel.app (modo visitante)',
+        en: 'Recorded live on pchess-bt.vercel.app (guest mode)',
+      },
+      modalCloseAria: {
+        pt: 'Fechar demonstração do pchess',
+        en: 'Close pchess product demo',
+      },
+    },
+    pipeline: {
+      regionLabel: {
+        pt: 'Arquitetura de dados e engine do pchess',
+        en: 'pchess data and engine architecture',
+      },
+      trackLabel: {
+        pt: 'Etapas da pipeline do pchess',
+        en: 'pchess pipeline stages',
+      },
+      title: {
+        pt: 'Fluxo de ETL, sharding offline, WASM e sync',
+        en: 'ETL, offline sharding, WASM & sync flow',
+      },
+      stages: [
+        {
+          id: 'etl',
+          name: 'ETL',
+          sub: { pt: 'Node 24', en: 'Node 24' },
+          detailLabel: {
+            pt: 'ETL Streaming (Node.js 24)',
+            en: 'Streaming ETL (Node.js 24)',
+          },
+          detailText: {
+            pt: 'Descomprime em streaming o dump oficial do Lichess CC0 (+6,2M puzzles em .csv.zst multi-frame) sem dependências nativas, estratifica 150.000 problemas únicos e valida todos os lances com chess.js.',
+            en: 'Streams and decompresses the official Lichess CC0 dump (6.2M+ puzzles in multi-frame .csv.zst) with zero native dependencies, curates 150,000 unique puzzles, and validates move legality with chess.js.',
+          },
+        },
+        {
+          id: 'shards',
+          name: 'Shards',
+          sub: { pt: 'Edge CDN', en: 'Edge CDN' },
+          detailLabel: {
+            pt: 'Sharding estático na Edge',
+            en: 'Static Edge Sharding',
+          },
+          detailText: {
+            pt: 'Publica 100 arquivos JSON estáticos (25 faixas de rating, 73 temas oficiais, 730 diários e manifest versionado). Na abertura mobile, baixa só o manifest e o bucket atual (~375 KB Brotli), zerando queries durante o jogo.',
+            en: 'Publishes 100 static JSON files (25 rating buckets, 73 official themes, 730 daily puzzles, and a versioned manifest). Mobile startup fetches only the manifest and current bucket (~375 KB Brotli) with zero database queries during play.',
+          },
+        },
+        {
+          id: 'indexeddb',
+          name: 'IndexedDB',
+          sub: { pt: 'Offline', en: 'Offline' },
+          detailLabel: {
+            pt: 'PWA Offline-First (IndexedDB)',
+            en: 'Offline-First PWA (IndexedDB)',
+          },
+          detailText: {
+            pt: 'Armazena perfil, histórico, fila Leitner SRS e shards cacheados localmente com seleção determinística por seed sem repetição; o Workbox faz precache apenas do app shell para instalação instantânea.',
+            en: 'Stores profile, solved history, Leitner SRS mistake queue, and cached shards locally with seed-based deterministic selection to prevent repeats; Workbox precaches only the app shell for instant installation.',
+          },
+        },
+        {
+          id: 'stockfish',
+          name: 'Stockfish',
+          sub: { pt: 'WASM', en: 'WASM' },
+          detailLabel: {
+            pt: 'Stockfish 19 WASM (Web Worker)',
+            en: 'Stockfish 19 WASM (Web Worker)',
+          },
+          detailText: {
+            pt: 'Motor lite-single (~1,76 MiB) carregado sob demanda após o puzzle em Web Worker dedicado, dispensando SharedArrayBuffer/COOP+COEP no mobile e entregando EvalBar, MultiPV (2 linhas SAN) e seta do melhor lance a custo zero de servidor.',
+            en: 'Lazy-loaded lite-single engine (~1.76 MiB) running post-puzzle inside a dedicated Web Worker without requiring SharedArrayBuffer/COOP+COEP on mobile, delivering EvalBar, MultiPV (2 SAN lines), and best-move arrows at zero server cost.',
+          },
+        },
+        {
+          id: 'api',
+          name: 'API',
+          sub: { pt: 'Serverless', en: 'Serverless' },
+          detailLabel: {
+            pt: 'API Serverless consolidada',
+            en: 'Consolidated Serverless API',
+          },
+          detailText: {
+            pt: 'Função única catch-all (api/index.ts) na Vercel com auth scrypt + salt, cookies HttpOnly (token salvo em hash SHA-256), validação de Origin/Content-Type, limite de payload e rate limiting contra força bruta.',
+            en: 'Single catch-all Vercel function (api/index.ts) with scrypt + random salt authentication, HttpOnly cookies (SHA-256 hashed session tokens), Origin/Content-Type checks, payload limits, and brute-force rate limiting.',
+          },
+        },
+        {
+          id: 'neon',
+          name: 'Neon',
+          sub: { pt: 'Postgres', en: 'Postgres' },
+          detailLabel: {
+            pt: 'Neon PostgreSQL + Sync determinístico',
+            en: 'Neon PostgreSQL + Deterministic Sync',
+          },
+          detailText: {
+            pt: 'Persistência em PostgreSQL (Neon) via pg com merge determinístico entre celular e desktop (rating Glicko-2, recordes de Rush, histórico e caixas Leitner), fallback automático para PGlite em dev/testes sem Docker e suíte de 72 testes (Vitest + Playwright).',
+            en: 'PostgreSQL persistence on Neon via pg with deterministic multi-device merge (Glicko-2 rating, Rush highs, solved history, and Leitner boxes), automatic PGlite fallback in dev/tests with no Docker, and 72 automated tests (Vitest + Playwright).',
+          },
+        },
+      ],
+    },
+    llmsDetails: [
+      {
+        pt: '**Arquitetura e qualidade**: 150.000 puzzles em 100 shards estáticos (~375 KB Brotli inicial), 5 modos (Ranqueado Glicko-2, Puzzle Rush, 73 temas pt-BR, 730 Diários, Revisão Leitner SRS), Stockfish 19 WASM single-threaded em Web Worker, backend catch-all seguro (scrypt, HttpOnly SHA-256, rate limit, merge determinístico) em Neon PostgreSQL + PGlite sem Docker e 72 testes automatizados (56 Vitest + 16 E2E Playwright). App ao vivo: https://pchess-bt.vercel.app · Código: https://github.com/brunotrindadefm/pchess',
+        en: '**Architecture & quality**: 150,000 puzzles across 100 static shards (~375 KB Brotli initial load), 5 modes (Glicko-2 Ranked, Puzzle Rush, 73 themes, 730 Daily puzzles, Leitner SRS review), single-threaded Stockfish 19 WASM in a Web Worker, hardened catch-all serverless API (scrypt, SHA-256 HttpOnly sessions, rate limiting, deterministic merge) on Neon PostgreSQL + Docker-free PGlite, and 72 automated tests (56 Vitest + 16 Playwright E2E). Live app: https://pchess-bt.vercel.app · Source: https://github.com/brunotrindadefm/pchess',
+      },
+    ],
   },
   {
-    id: 'parser',
-    name: 'Parser',
-    sub: { pt: 'Classificador', en: 'Classifier' },
-    detailLabel: { pt: 'Parser e Classificador', en: 'Parser & Classifier' },
-    detailText: {
-      pt: 'Normaliza valor, estabelecimento e meio de pagamento em tempo real e reconcilia importações de extratos OFX, CSV e XLSX.',
-      en: 'Normalizes amount, merchant, and payment method in real time while reconciling imported OFX, CSV, and XLSX bank statements.',
+    id: 'clinica-facil',
+    name: 'Clínica Fácil',
+    tier: 'secondary',
+    tag: {
+      pt: 'Participação em projeto',
+      en: 'Project contribution',
     },
-  },
-  {
-    id: 'postgres',
-    name: 'Postgres',
-    sub: { pt: 'RLS', en: 'RLS' },
-    detailLabel: { pt: 'Postgres RLS', en: 'Postgres RLS' },
-    detailText: {
-      pt: 'Persistência relacional no Supabase PostgreSQL com Row Level Security forçado por usuário e histórico auditável de transações.',
-      en: 'Relational persistence on Supabase PostgreSQL with strict per-user Row Level Security and an auditable transaction ledger.',
+    description: {
+      pt: 'Participação no desenvolvimento full-stack da plataforma, atuando com Java e Spring Boot no backend, Next.js e TypeScript na interface web e infraestrutura em nuvem.',
+      en: 'Contributed to full-stack development across a Java and Spring Boot backend, a Next.js and TypeScript web interface, and cloud infrastructure.',
     },
-  },
-  {
-    id: 'pwa',
-    name: 'PWA',
-    sub: { pt: 'Next.js', en: 'Next.js' },
-    detailLabel: { pt: 'PWA (Next.js)', en: 'PWA (Next.js)' },
-    detailText: {
-      pt: 'Aplicação web instalável em Next.js e TypeScript desenhada para consulta diária rápida, categorização e fechamento mensal.',
-      en: 'Installable Next.js and TypeScript web app designed for fast daily review, categorization, and monthly closing.',
-    },
-  },
-  {
-    id: 'mcp',
-    name: 'MCP',
-    sub: { pt: 'OAuth 2.1', en: 'OAuth 2.1' },
-    detailLabel: {
-      pt: 'Servidor MCP (kashi-mcp)',
-      en: 'MCP Server (kashi-mcp)',
-    },
-    detailText: {
-      pt: 'Servidor open-source (Streamable HTTP na Vercel + stdio local) com OAuth 2.1 (RFC 9728) delegado ao Supabase Auth e PostgreSQL RLS sem privilégios elevados. Expõe 6 tools (4 leitura, 2 escrita) e o resource kashi://categories para relatórios financeiros, análise de gastos/recorrências e conciliação segura com aprovação HMAC-SHA256 em duas etapas.',
-      en: 'Open-source server (Streamable HTTP on Vercel + local stdio) with OAuth 2.1 (RFC 9728) delegated to Supabase Auth and zero-privilege PostgreSQL RLS. Exposes 6 tools (4 read, 2 write) and the kashi://categories resource for financial reports, spending/recurring insights, and safe reconciliation via stateless two-step HMAC-SHA256 write approval.',
+    stack: {
+      pt: 'Java, Spring Boot, Next.js, TypeScript, nuvem',
+      en: 'Java, Spring Boot, Next.js, TypeScript, cloud',
     },
   },
 ];
@@ -490,6 +798,65 @@ function normalizeBaseUrl(siteUrl: string): string {
   return siteUrl.replace(/\/+$/, '');
 }
 
+function formatLlmsProjects(lang: Locale): string[] {
+  return PROJECTS.flatMap((project) => {
+    const meta = project.status
+      ? `${project.tag[lang]}, ${project.status[lang].toLowerCase()}`
+      : project.tag[lang];
+    const lines = [
+      `- **${project.name}** (${meta}): ${project.description[lang]} (${project.stack[lang]}).`,
+    ];
+
+    if (project.llmsDetails && project.llmsDetails.length > 0) {
+      lines.push(...project.llmsDetails.map((detail) => `  - ${detail[lang]}`));
+    } else if (project.links && project.links.length > 0) {
+      lines.push(
+        ...project.links.map(
+          (link) => `  - ${link.markdownLabel[lang]}: ${link.url}`,
+        ),
+      );
+    }
+
+    return lines;
+  });
+}
+
+function formatPageProjects(lang: Locale): string[] {
+  return PROJECTS.flatMap((project) => {
+    const heading = project.status
+      ? `### ${project.name} (${project.tag[lang]} · ${project.status[lang]})`
+      : `### ${project.name} (${project.tag[lang]})`;
+
+    const lines: string[] = [heading, '', project.description[lang], ''];
+
+    if (project.links && project.links.length > 0) {
+      lines.push(
+        `- Stack: ${project.stack[lang]}`,
+        ...project.links.map(
+          (link) => `- ${link.markdownLabel[lang]}: ${link.url}`,
+        ),
+      );
+    } else {
+      lines.push(`Stack: ${project.stack[lang]}`);
+    }
+
+    lines.push('');
+
+    if (project.pipeline && project.pipeline.stages.length > 0) {
+      lines.push(
+        `#### ${project.pipeline.title[lang]}`,
+        ...project.pipeline.stages.map(
+          (stage, idx) =>
+            `${idx + 1}. **${stage.detailLabel[lang]}**: ${stage.detailText[lang]}`,
+        ),
+        '',
+      );
+    }
+
+    return lines;
+  });
+}
+
 export function getLlmsMarkdown(lang: Locale, siteUrl: string): string {
   const baseUrl = normalizeBaseUrl(siteUrl);
   const copy = UI_COPY[lang];
@@ -515,9 +882,7 @@ export function getLlmsMarkdown(lang: Locale, siteUrl: string): string {
       ),
       '',
       '## Projects',
-      `- **Kashi** (${copy.projKashiTag}, ${copy.projKashiStatus.toLowerCase()}): ${copy.projKashiDesc} (${copy.projKashiStack}).`,
-      `  - **kashi-mcp** (open-source MCP server): Streamable HTTP (${KASHI_MCP.liveUrl}) and local stdio transport with OAuth 2.1 (RFC 9728) delegated to Supabase Auth and zero-privilege PostgreSQL RLS. Exposes 6 tools (4 read, 2 write) plus \`kashi://categories\` for financial reports, spending/recurring analysis, and safe reconciliation with stateless two-step HMAC-SHA256 write approval (no destructive delete tool). Source: ${KASHI_MCP.repoUrl}`,
-      `- **Clínica Fácil** (${copy.projClinicaTag}): ${copy.projClinicaDesc} (${copy.projClinicaStack}).`,
+      ...formatLlmsProjects('en'),
       '',
       '## Core Stack',
       ...STACK_LAYERS.map((layer) => `- ${layer.label.en}: ${layer.items.en}`),
@@ -551,9 +916,7 @@ export function getLlmsMarkdown(lang: Locale, siteUrl: string): string {
     ),
     '',
     '## Projetos',
-    `- **Kashi** (${copy.projKashiTag}, ${copy.projKashiStatus.toLowerCase()}): ${copy.projKashiDesc} (${copy.projKashiStack}).`,
-    `  - **kashi-mcp** (servidor MCP open-source): Streamable HTTP (${KASHI_MCP.liveUrl}) e transporte stdio local com OAuth 2.1 (RFC 9728) delegado ao Supabase Auth e PostgreSQL RLS sem privilégios elevados. Expõe 6 tools (4 leitura, 2 escrita) e o resource \`kashi://categories\` para relatórios financeiros, análise de gastos/recorrências e conciliação segura com aprovação HMAC-SHA256 em duas etapas (sem tool destrutiva de exclusão). Código: ${KASHI_MCP.repoUrl}`,
-    `- **Clínica Fácil** (${copy.projClinicaTag}): ${copy.projClinicaDesc} (${copy.projClinicaStack}).`,
+    ...formatLlmsProjects('pt'),
     '',
     '## Stack Principal',
     ...STACK_LAYERS.map((layer) => `- ${layer.label.pt}: ${layer.items.pt}`),
@@ -600,26 +963,7 @@ export function getPageMarkdown(lang: Locale, siteUrl: string): string {
       ]),
       `## ${copy.secProjects}`,
       '',
-      `### Kashi (${copy.projKashiTag} · ${copy.projKashiStatus})`,
-      '',
-      copy.projKashiDesc,
-      '',
-      `- Stack: ${copy.projKashiStack}`,
-      `- kashi-mcp (GitHub): ${KASHI_MCP.repoUrl}`,
-      `- kashi-mcp (Live MCP): ${KASHI_MCP.liveUrl}`,
-      '',
-      `#### ${copy.pipelineTitle}`,
-      ...KASHI_PIPELINE_STAGES.map(
-        (stage, idx) =>
-          `${idx + 1}. **${stage.detailLabel.en}**: ${stage.detailText.en}`,
-      ),
-      '',
-      `### Clínica Fácil (${copy.projClinicaTag})`,
-      '',
-      copy.projClinicaDesc,
-      '',
-      `Stack: ${copy.projClinicaStack}`,
-      '',
+      ...formatPageProjects('en'),
       `## ${copy.secFocus}`,
       '',
       `### ${copy.labelCurrentFocus}`,
@@ -665,26 +1009,7 @@ export function getPageMarkdown(lang: Locale, siteUrl: string): string {
     ]),
     `## ${copy.secProjects}`,
     '',
-    `### Kashi (${copy.projKashiTag} · ${copy.projKashiStatus})`,
-    '',
-    copy.projKashiDesc,
-    '',
-    `- Stack: ${copy.projKashiStack}`,
-    `- kashi-mcp (GitHub): ${KASHI_MCP.repoUrl}`,
-    `- kashi-mcp (Servidor MCP): ${KASHI_MCP.liveUrl}`,
-    '',
-    `#### ${copy.pipelineTitle}`,
-    ...KASHI_PIPELINE_STAGES.map(
-      (stage, idx) =>
-        `${idx + 1}. **${stage.detailLabel.pt}**: ${stage.detailText.pt}`,
-    ),
-    '',
-    `### Clínica Fácil (${copy.projClinicaTag})`,
-    '',
-    copy.projClinicaDesc,
-    '',
-    `Stack: ${copy.projClinicaStack}`,
-    '',
+    ...formatPageProjects('pt'),
     `## ${copy.secFocus}`,
     '',
     `### ${copy.labelCurrentFocus}`,
@@ -759,6 +1084,8 @@ export function getPortfolioJsonLd(siteUrl: string) {
           'Kotlin',
           'PostgreSQL',
           'SQL Server',
+          'Progressive Web Apps (PWA)',
+          'WebAssembly',
         ],
         sameAs: [PROFILE.githubUrl, PROFILE.linkedinUrl],
       },

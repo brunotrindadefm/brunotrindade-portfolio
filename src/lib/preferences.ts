@@ -91,8 +91,13 @@ export function setLangPreference(next: Locale): void {
   );
   try {
     window.localStorage.setItem(LANG_STORAGE_KEY, resolved);
+    const url = new URL(window.location.href);
+    if (url.searchParams.has('lang')) {
+      url.searchParams.set('lang', resolved);
+      window.history.replaceState(null, '', url.toString());
+    }
   } catch {
-    // Ignore storage access errors in restricted browsing contexts.
+    // Ignore storage or history access errors in restricted browsing contexts.
   }
   notifyListeners();
 }

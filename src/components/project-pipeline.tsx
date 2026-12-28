@@ -2,29 +2,34 @@
 
 import { Fragment, useRef, useState, type KeyboardEvent } from 'react';
 import {
-  KASHI_PIPELINE_STAGES,
   UI_COPY,
   type Locale,
-  type PipelineStageId,
+  type ProjectPipelineData,
 } from '@/content/portfolio';
 import { PipelineArrowIcon } from './icons';
 
-interface KashiPipelineProps {
+export interface ProjectPipelineProps {
+  pipeline: ProjectPipelineData;
   lang: Locale;
 }
 
-export function KashiPipeline({ lang }: KashiPipelineProps) {
-  const [activeStageId, setActiveStageId] =
-    useState<PipelineStageId>('android');
+export function ProjectPipeline({ pipeline, lang }: ProjectPipelineProps) {
+  const [activeStageId, setActiveStageId] = useState<string>(
+    () => pipeline.stages[0]?.id ?? '',
+  );
   const buttonRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const copy = UI_COPY[lang];
 
+  if (pipeline.stages.length === 0) {
+    return null;
+  }
+
   const activeStage =
-    KASHI_PIPELINE_STAGES.find((stage) => stage.id === activeStageId) ??
-    KASHI_PIPELINE_STAGES[0];
+    pipeline.stages.find((stage) => stage.id === activeStageId) ??
+    pipeline.stages[0];
 
   function focusStageAt(nextIndex: number): void {
-    const stage = KASHI_PIPELINE_STAGES[nextIndex];
+    const stage = pipeline.stages[nextIndex];
     if (!stage) return;
     setActiveStageId(stage.id);
     buttonRefs.current[nextIndex]?.focus();
@@ -34,7 +39,7 @@ export function KashiPipeline({ lang }: KashiPipelineProps) {
     event: KeyboardEvent<HTMLButtonElement>,
     index: number,
   ): void {
-    const count = KASHI_PIPELINE_STAGES.length;
+    const count = pipeline.stages.length;
     if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
       event.preventDefault();
       focusStageAt((index + 1) % count);
@@ -54,19 +59,19 @@ export function KashiPipeline({ lang }: KashiPipelineProps) {
     <div
       className="pipeline-box"
       role="region"
-      aria-label={copy.pipelineRegionLabel}
+      aria-label={pipeline.regionLabel[lang]}
     >
       <div className="pipeline-header">
-        <span className="pipeline-title">{copy.pipelineTitle}</span>
+        <span className="pipeline-title">{pipeline.title[lang]}</span>
         <span className="pipeline-hint">{copy.pipelineHint}</span>
       </div>
 
       <div
         className="pipeline-track"
         role="group"
-        aria-label={copy.pipelineTrackLabel}
+        aria-label={pipeline.trackLabel[lang]}
       >
-        {KASHI_PIPELINE_STAGES.map((stage, index) => (
+        {pipeline.stages.map((stage, index) => (
           <Fragment key={stage.id}>
             <button
               ref={(el) => {
@@ -82,7 +87,7 @@ export function KashiPipeline({ lang }: KashiPipelineProps) {
               <span className="node-sub">{stage.sub[lang]}</span>
             </button>
 
-            {index < KASHI_PIPELINE_STAGES.length - 1 ? (
+            {index < pipeline.stages.length - 1 ? (
               <span className="pipeline-connector" aria-hidden="true">
                 <PipelineArrowIcon />
               </span>

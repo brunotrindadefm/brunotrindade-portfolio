@@ -1,13 +1,21 @@
 'use client';
 
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { KASHI_DEMO_MEDIA, UI_COPY, type Locale } from '@/content/portfolio';
+import {
+  UI_COPY,
+  type Locale,
+  type ProjectDemoData,
+} from '@/content/portfolio';
 import { ExpandIcon, PauseIcon, PlayIcon } from './icons';
 
-interface KashiDemoProps {
+export const PROJECT_DEMO_MODAL_ID = 'project-demo-modal';
+
+export interface ProjectDemoProps {
+  demo: ProjectDemoData;
   lang: Locale;
   isModalOpen: boolean;
   onOpenModal: () => void;
+  modalId?: string;
 }
 
 type PlaybackIntent = 'auto' | 'playing' | 'paused';
@@ -34,11 +42,13 @@ function getReducedMotionSnapshot(): boolean {
 
 const getServerReducedMotionSnapshot = (): boolean => false;
 
-export function KashiDemo({
+export function ProjectDemo({
+  demo,
   lang,
   isModalOpen,
   onOpenModal,
-}: KashiDemoProps) {
+  modalId = PROJECT_DEMO_MODAL_ID,
+}: ProjectDemoProps) {
   const containerRef = useRef<HTMLElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
@@ -136,15 +146,18 @@ export function KashiDemo({
     <figure
       ref={containerRef}
       className="demo-card"
-      aria-label={copy.kashiDemoRegionLabel}
+      aria-label={demo.regionLabel[lang]}
     >
-      <div className="demo-stage">
+      <div
+        className="demo-stage"
+        style={{ aspectRatio: `${demo.media.width} / ${demo.media.height}` }}
+      >
         <video
           ref={videoRef}
           className="demo-video"
-          width={KASHI_DEMO_MEDIA.width}
-          height={KASHI_DEMO_MEDIA.height}
-          poster={KASHI_DEMO_MEDIA.posterPath}
+          width={demo.media.width}
+          height={demo.media.height}
+          poster={demo.media.posterPath}
           muted
           loop
           playsInline
@@ -152,27 +165,27 @@ export function KashiDemo({
             shouldLoad || playbackIntent === 'playing' ? 'metadata' : 'none'
           }
           disablePictureInPicture
-          aria-label={copy.kashiDemoVideoLabel}
+          aria-label={demo.videoLabel[lang]}
           onPlay={() => setIsPlaying(true)}
           onPause={() => setIsPlaying(false)}
         >
-          <source src={KASHI_DEMO_MEDIA.webmPath} type="video/webm" />
-          <source src={KASHI_DEMO_MEDIA.mp4Path} type="video/mp4" />
-          {copy.kashiDemoFallback}
+          <source src={demo.media.webmPath} type="video/webm" />
+          <source src={demo.media.mp4Path} type="video/mp4" />
+          {copy.demoFallback}
         </video>
 
         <button
           type="button"
           className="demo-stage-trigger"
           aria-haspopup="dialog"
-          aria-controls="kashi-demo-modal"
-          aria-label={copy.kashiDemoExpandAria}
+          aria-controls={modalId}
+          aria-label={demo.expandAria[lang]}
           onClick={onOpenModal}
         />
       </div>
 
       <figcaption className="demo-bar">
-        <span className="demo-caption">{copy.kashiDemoCaption}</span>
+        <span className="demo-caption">{demo.caption[lang]}</span>
 
         <div className="demo-controls">
           <button
@@ -180,24 +193,24 @@ export function KashiDemo({
             className="demo-ctrl-btn"
             aria-pressed={isPlaying}
             aria-label={
-              isPlaying ? copy.kashiDemoPauseAria : copy.kashiDemoPlayAria
+              isPlaying ? demo.pauseAria[lang] : demo.playAria[lang]
             }
             onClick={handleTogglePlay}
           >
             {isPlaying ? <PauseIcon size={11} /> : <PlayIcon size={11} />}
-            <span>{isPlaying ? copy.kashiDemoPause : copy.kashiDemoPlay}</span>
+            <span>{isPlaying ? copy.demoPause : copy.demoPlay}</span>
           </button>
 
           <button
             type="button"
             className="demo-ctrl-btn"
             aria-haspopup="dialog"
-            aria-controls="kashi-demo-modal"
-            aria-label={copy.kashiDemoExpandAria}
+            aria-controls={modalId}
+            aria-label={demo.expandAria[lang]}
             onClick={onOpenModal}
           >
             <ExpandIcon size={11} />
-            <span>{copy.kashiDemoExpand}</span>
+            <span>{copy.demoExpand}</span>
           </button>
         </div>
       </figcaption>
